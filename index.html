@@ -12,9 +12,21 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 *{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .snow i{position:absolute;top:-20px;color:#fff;opacity:.5;font-style:normal;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.view-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:22;display:none}
+.view.open .view-snow{display:block}
+.view-snow i{position:absolute;top:-20px;color:#fff;opacity:.5;font-style:normal;animation:fall linear infinite}
+.kisses{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25;display:none}
+.view.open .kisses{display:block}
+.kiss{position:absolute;bottom:-36px;font-style:normal;opacity:0;animation:kissUp var(--dur,3.4s) ease-out var(--delay,0s) forwards}
+@keyframes kissUp{
+  0%{transform:translateY(0) translateX(0) scale(.75) rotate(-8deg);opacity:0}
+  15%{opacity:.95}
+  65%{opacity:.85}
+  100%{transform:translateY(-88vh) translateX(var(--drift,18px)) scale(1.15) rotate(10deg);opacity:0}
+}
 main{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:22px 16px 40px}
 header{text-align:center;margin-bottom:20px}
 h1{margin:6px 0 4px;font-weight:400;font-size:2rem;color:var(--gold2);letter-spacing:.03em;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -23,18 +35,20 @@ h1{margin:6px 0 4px;font-weight:400;font-size:2rem;color:var(--gold2);letter-spa
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .tile{aspect-ratio:1;border-radius:14px;border:1px solid rgba(217,180,95,.35);background:var(--tile);color:var(--gold2);font:inherit;font-size:1.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform .15s}
 .tile:active{transform:scale(.95)}
-.tile small{font-size:.6rem;color:var(--mute);margin-top:2px;letter-spacing:.08em}
+.tile small{font-size:.6rem;color:var(--mute);margin-top:3px;letter-spacing:.06em;padding:0 4px;text-align:center}
 .tile.past{background:linear-gradient(160deg,#245640,var(--tile))}
 .tile.today{border:2px solid var(--gold);box-shadow:0 0 18px rgba(240,217,148,.55);animation:pulse 2.4s ease-in-out infinite}
-.tile.locked{background:var(--lock);color:#5f7d6c;border-color:rgba(255,255,255,.08);cursor:not-allowed}
+.tile.locked{background:var(--lock);color:#5f7d6c;border-color:rgba(255,255,255,.08)}
 .tile .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 @keyframes pulse{50%{box-shadow:0 0 6px rgba(240,217,148,.25)}}
-.view{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px));display:none}
+.view{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px));display:none}
 .view.open{display:block}
-.card{max-width:500px;margin:0 auto;text-align:center}
+.card{position:relative;z-index:23;max-width:500px;margin:0 auto;text-align:center}
 .card .n{font-size:3.2rem;color:var(--gold2);line-height:1}
 .card img,.card video{max-width:100%;max-height:60vh;border-radius:14px;border:2px solid var(--gold);margin:16px auto;display:block}
 .card p{font-size:1.2rem;line-height:1.6;white-space:pre-wrap;margin:14px 0}
+.locked-box{margin:24px auto;padding:24px 18px;border-radius:16px;background:rgba(20,48,31,.85);border:1px solid rgba(217,180,95,.35)}
+.countdown{margin-top:12px;font-size:1.35rem;color:var(--gold2);letter-spacing:.02em}
 .btn{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:10px 20px;border-radius:999px;font:inherit;font-size:1rem;cursor:pointer}
 .btn.fill{background:var(--gold);color:#1a2b20}
 .back{display:block;margin:0 0 6px}
@@ -62,7 +76,11 @@ textarea{min-height:80px;resize:vertical}
 <div class="msg" id="status" style="text-align:center;margin-top:16px"></div>
 </main>
 
-<div class="view" id="view"><div class="card" id="card"></div></div>
+<div class="view" id="view">
+  <div class="view-snow" id="viewSnow"></div>
+  <div class="kisses" id="kisses"></div>
+  <div class="card" id="card"></div>
+</div>
 
 <div class="modal" id="pinModal"><div class="box">
 <div style="margin-bottom:10px">Wpisz PIN</div>
@@ -108,31 +126,97 @@ var DEFAULTS={
   23:{text:"Słuchałem sobie jazzu i myślałem o tobie",url:"IMG_2427.jpeg",type:"image"},
   24:{text:"Wesołych świąt kocham cię bardzo <33",url:"IMG_2423.jpeg",type:"image"}
 };
-var data={},$=function(i){return document.getElementById(i)};
+var data={},countdownTimer=null,$=function(i){return document.getElementById(i)};
 
-var sn=$("snow");for(var i=0;i<26;i++){var f=document.createElement("i");f.textContent="❄";f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(9+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*20)+"s";sn.appendChild(f)}
+function fillSnow(el,count){
+  if(!el)return;
+  el.innerHTML="";
+  for(var i=0;i<count;i++){
+    var f=document.createElement("i");
+    f.textContent="❄";
+    f.style.left=Math.random()*100+"%";
+    f.style.fontSize=(8+Math.random()*14)+"px";
+    f.style.animationDuration=(9+Math.random()*14)+"s";
+    f.style.animationDelay=(-Math.random()*20)+"s";
+    el.appendChild(f);
+  }
+}
+
+fillSnow($("snow"),26);
+fillSnow($("viewSnow"),22);
+
+function spawnKisses(extra){
+  var box=$("kisses");
+  if(!box)return;
+  box.innerHTML="";
+  var symbols=["💋","😘","💕","💋"];
+  var count=extra?22:14;
+  for(var i=0;i<count;i++){
+    var k=document.createElement("i");
+    k.className="kiss";
+    k.textContent=symbols[i%symbols.length];
+    k.style.left=(6+Math.random()*88)+"%";
+    k.style.fontSize=(18+Math.random()*15)+"px";
+    k.style.setProperty("--dur",(2.6+Math.random()*1.6).toFixed(2)+"s");
+    k.style.setProperty("--delay",(Math.random()*1.1).toFixed(2)+"s");
+    k.style.setProperty("--drift",((Math.random()-0.5)*76).toFixed(0)+"px");
+    box.appendChild(k);
+  }
+}
 
 function today(){var d=new Date();
  if(d.getFullYear()<YEAR||(d.getFullYear()==YEAR&&d.getMonth()<MONTH))return 0;
  if(d.getFullYear()>YEAR||d.getMonth()>MONTH)return 99;
  return d.getDate()}
+
+function unlockTarget(n){
+  return new Date(YEAR,MONTH,n,0,0,0,0);
+}
+
+function formatRemaining(ms){
+  if(ms<=0)return "0s";
+  var totalSec=Math.floor(ms/1000);
+  var days=Math.floor(totalSec/86400);
+  var hours=Math.floor((totalSec%86400)/3600);
+  var mins=Math.floor((totalSec%3600)/60);
+  var secs=totalSec%60;
+  if(days>0)return days+"d "+hours+"h "+mins+"m";
+  if(hours>0)return hours+"h "+mins+"m "+secs+"s";
+  return mins+"m "+secs+"s";
+}
+
+function tileLockLabel(n,nextLockedDay,nowMs){
+  var target=unlockTarget(n).getTime();
+  var diff=target-nowMs;
+  if(n===nextLockedDay&&diff>0&&diff<86400000){
+    var totalSec=Math.floor(diff/1000);
+    var h=Math.floor(totalSec/3600);
+    var m=Math.floor((totalSec%3600)/60);
+    return h>0?("za "+h+"h "+m+"m"):("za "+m+"m");
+  }
+  return n+" gru";
+}
+
 function get(n){
  var def=DEFAULTS[n]||(n===1?{text:DAY1,url:"",type:""}:{text:"",url:"",type:""});
  var d=data[n];
  if(!d)return {text:def.text,url:def.url,type:def.type};
+ var hasCustomUrl=d.url!==undefined&&d.url!==null&&d.url!==""&&!/^blob:/.test(d.url);
  return {
   text:(d.text!==undefined&&d.text!=="")?d.text:def.text,
-  url:(d.url!==undefined&&d.url!=="")?d.url:def.url,
-  type:(d.type!==undefined&&d.type!=="")?d.type:def.type
+  url:hasCustomUrl?d.url:def.url,
+  type:hasCustomUrl?((d.type!==undefined&&d.type!=="")?d.type:def.type):def.type
  };
 }
 
-function render(){var t=today(),g=$("grid");g.innerHTML="";
+function render(){var t=today(),g=$("grid"),nowMs=Date.now(),nextLocked=(t<24)?(t+1):null;g.innerHTML="";
  for(var n=1;n<=24;n++){(function(n){
-  var b=document.createElement("button"),d=get(n);
-  b.className="tile "+(n>t?"locked":(n===t?"today":"past"));
-  b.innerHTML=(n>t?"":(d.text||d.url?'<span class="dot"></span>':""))+n+"<small>"+(n>t?"🔒":(n===t?"DZIŚ":"✦"))+"</small>";
-  b.onclick=function(){if(n<=today())openDay(n)};
+  var b=document.createElement("button"),d=get(n),locked=n>t;
+  b.type="button";
+  b.className="tile "+(locked?"locked":(n===t?"today":"past"));
+  var subLabel=locked?tileLockLabel(n,nextLocked,nowMs):(n===t?"DZIŚ":"✦");
+  b.innerHTML=(locked?"":(d.text||d.url?'<span class="dot"></span>':""))+n+"<small>"+subLabel+"</small>";
+  b.onclick=function(){openDay(n)};
   g.appendChild(b)})(n)}}
 
 function mediaEl(url,type){
@@ -143,13 +227,48 @@ function mediaEl(url,type){
  else{e=document.createElement("img");e.src=src;e.alt=""}
  return e}
 
-function openDay(n){var d=get(n),c=$("card");c.innerHTML="";
- var bk=document.createElement("button");bk.className="btn back";bk.textContent="← Wróć";bk.onclick=function(){var v=c.querySelector("video");if(v)v.pause();$("view").classList.remove("open")};
+function clearCountdown(){
+  if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
+}
+
+function closeDayView(){
+  clearCountdown();
+  var v=$("card").querySelector("video");
+  if(v)v.pause();
+  $("view").classList.remove("open");
+}
+
+function openDay(n){var d=get(n),c=$("card"),t=today();c.innerHTML="";
+ clearCountdown();
+ var bk=document.createElement("button");bk.type="button";bk.className="btn back";bk.textContent="← Wróć";bk.onclick=closeDayView;
  var num=document.createElement("div");num.className="n";num.textContent=n;
  var lab=document.createElement("div");lab.className="sub";lab.textContent=n+" grudnia 2026 · dla Czesi";
  c.appendChild(bk);c.appendChild(num);c.appendChild(lab);
+
+ if(n>t){
+  var box=document.createElement("div");box.className="locked-box";
+  var txt=document.createElement("p");txt.textContent="To okienko otworzy się "+n+" grudnia 2026.";
+  var cd=document.createElement("div");cd.className="countdown";
+  function refreshCd(){
+    var rem=unlockTarget(n).getTime()-Date.now();
+    if(rem<=0){
+      clearCountdown();
+      render();
+      openDay(n);
+      return;
+    }
+    cd.textContent="Za: "+formatRemaining(rem);
+  }
+  refreshCd();
+  countdownTimer=setInterval(refreshCd,1000);
+  box.appendChild(txt);box.appendChild(cd);c.appendChild(box);
+  $("view").classList.add("open");$("view").scrollTop=0;
+  return;
+ }
+
  var m=mediaEl(d.url,d.type);if(m)c.appendChild(m);
  var p=document.createElement("p");p.textContent=d.text||"Niespodzianka jeszcze się szykuje… ✦";c.appendChild(p);
+ spawnKisses(n===24);
  $("view").classList.add("open");$("view").scrollTop=0}
 
 function load(){
@@ -210,8 +329,12 @@ function openEditor(){var L=$("edList");L.innerHTML="";
 
 var ed=$("editor");
 if(ed){var b=document.createElement("button");b.className="btn";b.textContent="Pobierz JSON";b.style.marginTop="12px";
-b.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([localStorage.getItem("kalendarz_czesi_v1")||"{}"],{type:"application/json"}));a.download="kalendarz-czesi.json";a.click()};
+b.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([localStorage.getItem(STORE_KEY)||"{}"],{type:"application/json"}));a.download="kalendarz-czesi.json";a.click()};
 ed.querySelector(".card").appendChild(b)}
+
+setInterval(function(){
+  if(!$("view").classList.contains("open")&&!$("editor").classList.contains("open")){render();}
+},60000);
 
 load();
 })();
