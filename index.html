@@ -83,7 +83,7 @@ textarea{min-height:80px;resize:vertical}
 // KONFIGURACJA Supabase
 const SUPABASE_URL = "https://pwtakivlqrhygwqrohzr.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3dGFraXZscXJoeWd3cXJvaHpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjQ5MzksImV4cCI6MjExMTcwMDkzOX0.2Ar88GFsEoitx0KW2iE7cxZRr0Bm_FKn1jFz8Yvs61E";
-const TABLE = "days", BUCKET = "media"; // nazwy z instrukcji SQL — nie zmieniaj
+const TABLE = "days", BUCKET = "media";
 // =====================================================================
 (function(){
 var YEAR=2026,MONTH=11,DAY1="Hej kotku mądralo zrobiłem taki kalendarz dla ciebie miłego otwierania :pp";
@@ -93,7 +93,7 @@ var data={},$=function(i){return document.getElementById(i)};
 
 var sn=$("snow");for(var i=0;i<26;i++){var f=document.createElement("i");f.textContent="❄";f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(9+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*20)+"s";sn.appendChild(f)}
 
-function H(x){var h={apikey:SUPABASE_ANON_KEY};if(SUPABASE_ANON_KEY.indexOf("eyJ")===0)h.Authorization="Bearer "+SUPABASE_ANON_KEY;for(var k in x)h[k]=x[k];return h}
+function H(x){var h={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY};for(var k in x)h[k]=x[k];return h}
 function today(){var d=new Date();
  if(d.getFullYear()<YEAR||(d.getFullYear()==YEAR&&d.getMonth()<MONTH))return 0;
  if(d.getFullYear()>YEAR||d.getMonth()>MONTH)return 99;
@@ -108,7 +108,7 @@ function render(){var t=today(),g=$("grid");g.innerHTML="";
   b.onclick=function(){if(n<=today())openDay(n)};
   g.appendChild(b)})(n)}}
 
-function mediaEl(url,type,controls){
+function mediaEl(url,type){
  if(!/^https:\/\//.test(url))return null;
  var e;
  if(type==="video"){e=document.createElement("video");e.src=url;e.controls=true;e.playsInline=true;e.preload="metadata"}
@@ -152,10 +152,24 @@ function upload(n,blob,ext){
  var path="day_"+n+"_"+Date.now()+"."+ext;
  return fetch(SUPABASE_URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:H({"Content-Type":blob.type||"application/octet-stream","x-upsert":"true"}),body:blob})
  .then(function(r){if(!r.ok)throw new Error("upload "+r.status);return SUPABASE_URL+"/storage/v1/object/public/"+BUCKET+"/"+path})}
+
 function saveRow(n,text,url,type){
- return fetch(SUPABASE_URL+"/rest/v1/"+TABLE+"?on_conflict=day",{method:"POST",headers:H({"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"}),
-  body:JSON.stringify({day:n,text:text,media_url:url,media_type:type,updated_at:new Date().toISOString()})})
- .then(function(r){if(!r.ok)throw new Error("zapis "+r.status)})}
+ var payload={day:n,text:text,media_url:url,media_type:type,updated_at:new Date().toISOString()};
+ return fetch(SUPABASE_URL+"/rest/v1/"+TABLE+"?day=eq."+n,{
+  method:"PATCH",
+  headers:H({"Content-Type":"application/json",Prefer:"return=minimal"}),
+  body:JSON.stringify(payload)
+ }).then(function(r){
+  if(r.ok)return;
+  if(r.status===404||r.status===406||r.status===409){
+   return fetch(SUPABASE_URL+"/rest/v1/"+TABLE,{
+    method:"POST",
+    headers:H({"Content-Type":"application/json",Prefer:"return=minimal"}),
+    body:JSON.stringify(payload)
+   }).then(function(r2){if(!r2.ok)throw new Error("zapis "+r2.status)});
+  }
+  throw new Error("zapis "+r.status);
+ })}
 
 function openEditor(){var L=$("edList");L.innerHTML="";
  $("edNote").textContent=CFG?"Wybierz dzień, wpisz tekst, dodaj zdjęcie lub filmik (max 45 MB) i kliknij Zapisz.":"Uzupełnij SUPABASE_URL i SUPABASE_ANON_KEY na górze skryptu — bez tego zapis nie działa.";
