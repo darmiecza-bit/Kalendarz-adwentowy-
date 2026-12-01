@@ -1,379 +1,198 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Kalendarz Adwentowy dla Czesi</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-open: #164e63;
-      --card-locked: #131c2e;
-      --accent: #fb7185;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px 14px 48px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
-      color: var(--text);
-      min-height: 100dvh;
-    }
-
-    header {
-      max-width: 720px;
-      margin: 0 auto 20px;
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.45rem, 5vw, 2.1rem);
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .toolbar {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .toolbar input {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .grid {
-      max-width: 720px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    @media (min-width: 560px) {
-      .grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-      }
-    }
-
-    .door {
-      aspect-ratio: 1 / 1;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: linear-gradient(145deg, #273549, var(--card));
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .door:active {
-      transform: scale(0.96);
-    }
-
-    .door.opened {
-      background: linear-gradient(145deg, #155e75, var(--card-open));
-      border-color: rgba(251, 113, 133, 0.55);
-    }
-
-    .door.locked {
-      background: var(--card-locked);
-      opacity: 0.58;
-    }
-
-    .day-num {
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .day-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-    }
-
-    .badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      font-size: 0.85rem;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: #1e293b;
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      position: relative;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .close-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      border: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 1.15rem;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .media-box {
-      width: 100%;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #090d16;
-      margin-bottom: 14px;
-    }
-
-    .media-box img,
-    .media-box video {
-      display: block;
-      width: 100%;
-      max-height: 58dvh;
-      object-fit: contain;
-      background: #090d16;
-    }
-
-    .caption {
-      margin: 0;
-      font-size: 1.02rem;
-      line-height: 1.48;
-      white-space: pre-line;
-    }
-
-    .locked-msg {
-      color: var(--muted);
-      text-align: center;
-      padding: 24px 8px;
-      line-height: 1.5;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalendarz dla Czesi</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0f2a20;--bg2:#163829;--tile:#1c4333;--gold:#d9b45f;--gold2:#f0d994;--ink:#f6efdc;--mute:#9fb8a8;--lock:#14301f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f2a20}}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-20px;color:#fff;opacity:.5;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:22px 16px 40px}
+header{text-align:center;margin-bottom:20px}
+h1{margin:6px 0 4px;font-weight:400;font-size:2rem;color:var(--gold2);letter-spacing:.03em;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.sub{color:var(--mute);font-size:.95rem;font-style:italic}
+.cat{width:56px;height:46px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{aspect-ratio:1;border-radius:14px;border:1px solid rgba(217,180,95,.35);background:var(--tile);color:var(--gold2);font:inherit;font-size:1.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.tile small{font-size:.6rem;color:var(--mute);margin-top:2px;letter-spacing:.08em}
+.tile.past{background:linear-gradient(160deg,#245640,var(--tile))}
+.tile.today{border:2px solid var(--gold);box-shadow:0 0 18px rgba(240,217,148,.55);animation:pulse 2.4s ease-in-out infinite}
+.tile.locked{background:var(--lock);color:#5f7d6c;border-color:rgba(255,255,255,.08);cursor:not-allowed}
+.tile .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@keyframes pulse{50%{box-shadow:0 0 6px rgba(240,217,148,.25)}}
+.view{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px));display:none}
+.view.open{display:block}
+.card{max-width:500px;margin:0 auto;text-align:center}
+.card .n{font-size:3.2rem;color:var(--gold2);line-height:1}
+.card img,.card video{max-width:100%;max-height:60vh;border-radius:14px;border:2px solid var(--gold);margin:16px auto;display:block}
+.card p{font-size:1.2rem;line-height:1.6;white-space:pre-wrap;margin:14px 0}
+.btn{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:10px 20px;border-radius:999px;font:inherit;font-size:1rem;cursor:pointer}
+.back{display:block;margin:0 0 6px}
+.media-note{font-size:.85rem;color:var(--mute);margin-top:-6px;margin-bottom:12px}
+</style>
 </head>
 <body>
-  <header>
-    <h1>Kalendarz Adwentowy</h1>
-    <p class="subtitle">Codziennie jedno okienko aż do Wigilii</p>
-    <label class="toolbar">
-      <input type="checkbox" id="unlockAllToggle" />
-      <span>Podgląd wszystkich dni (test)</span>
-    </label>
-  </header>
+<div class="snow" id="snow"></div>
+<main>
+<header>
+<svg class="cat" viewBox="0 0 64 52" fill="currentColor" aria-hidden="true"><path d="M8 4l12 10c4-2 20-2 24 0L56 4c2 8 2 16 0 22 4 6 4 14-2 20-6 5-14 6-22 6s-16-1-22-6C4 40 4 32 8 26 6 20 6 12 8 4z" opacity=".9"/><circle cx="24" cy="30" r="3" fill="#0f2a20"/><circle cx="40" cy="30" r="3" fill="#0f2a20"/><path d="M29 37h6l-3 4z" fill="#0f2a20"/></svg>
+<h1 id="title">Kalendarz dla Czesi</h1>
+<div class="sub">24 małe niespodzianki na grudzień ✦ 2026</div>
+</header>
+<div class="grid" id="grid"></div>
+</main>
 
-  <main class="grid" id="calendarGrid"></main>
+<div class="view" id="view"><div class="card" id="card"></div></div>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
-    <div class="modal" id="modalBox">
-      <div class="modal-header">
-        <h2 class="modal-title" id="modalTitle">Dzień</h2>
-        <button class="close-btn" id="closeModal" aria-label="Zamknij">✕</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
-  </div>
+<script>
+(function(){
+var YEAR=2026,MONTH=11,OPENED_KEY="kalendarz_czesi_opened_2026";
+var $=function(i){return document.getElementById(i)};
 
-  <script>
-    const CALENDAR_YEAR = 2026;
-    const CALENDAR_MONTH = 11; // Grudzień (0-indeksowane)
-    const STORAGE_KEY = "czesio_advent_2026_opened";
+var DAYS={
+  1:{type:"image",file:"IMG_2449.jpeg",text:"Hej kotku mądralo zrobiłem taki kalendarz adwentowy dla ciebie :ppp"},
+  2:{type:"image",file:"IMG_2448.jpeg",text:"Fajna fotka leżeliśmy sobie wspólnie"},
+  3:{type:"image",file:"IMG_2161.jpeg",text:"Dzień 3"},
+  4:{type:"image",file:"IMG_2442.jpeg",text:"Dzień 4"},
+  5:{type:"image",file:"IMG_2446.jpeg",text:"Dzień 5"},
+  6:{type:"image",file:"IMG_2445.jpeg",text:"Dzień 6"},
+  7:{type:"image",file:"IMG_2161.jpeg",text:"Dzień 7"},
+  8:{type:"image",file:"IMG_2442.jpeg",text:"Dzień 8"},
+  9:{type:"video",file:"IMG_9492.mov",text:"Dzień 9"},
+  10:{type:"image",file:"IMG_2440.jpeg",text:"Takie zdjęcie na dzisiaj. Wyświetla mi się na telefonie jak dzwonisz a lubię jak dzwonisz :*"},
+  11:{type:"image",file:"IMG_2439.jpeg",text:"Cudownego dnia dla pani szefowej"},
+  12:{type:"image",file:"IMG_2438.jpeg",text:"Taka fotka na dzisiaj przepyszne były!!!"},
+  13:{type:"video",file:"IMG_0833.mov",text:"Patrzyłem na zachód słońca i myślałem o tobie"},
+  14:{type:"image",file:"IMG_2436.jpeg",text:"Moja tapeta nie mogę przestać na nią patrzeć :pp"},
+  15:{type:"image",file:"IMG_2435.jpeg",text:"Majestatyczne zdjęcie kotka i kota"},
+  16:{type:"image",file:"IMG_2434.jpeg",text:"<333"},
+  17:{type:"image",file:"IMG_2433.jpeg",text:"Tutaj biedna moja zadrapala oko"},
+  18:{type:"image",file:"IMG_2432.jpeg",text:"Wiem ze nie lubisz ale fajne zdjęcie i super było z tobą w Ikei więc nie hejtuj!!!"},
+  19:{type:"video",file:"Szpaku x Deemz - 1000 kobiet.mp4",text:"Buziakiiiii"},
+  20:{type:"image",file:"IMG_2430.jpeg",text:"Romantycznie się kąpaliśmy przy świeczkach pp"},
+  21:{type:"image",file:"IMG_2429.jpeg",text:"Wielkie odliczanie dobrze że już jesteśmy w tym samym kraju"},
+  22:{type:"video",file:"att.93hR9hl34nUzA6JYDQrt7Xv6GcLPdkKa2oQw-K1qFRk.mp4",text:"Hahahah <33"},
+  23:{type:"image",file:"IMG_2427.jpeg",text:"Słuchałem sobie jazzu i myślałem o tobie"},
+  24:{type:"image",file:"IMG_2423.jpeg",text:"Wesołych świąt kocham cię bardzo <33"}
+};
 
-    const ENTRIES = [
-      { day: 1, type: "image", file: "IMG_2449.jpeg", caption: "Hej kotku mądralo zrobiłem taki kalendarz adwentowy dla ciebie :ppp" },
-      { day: 2, type: "image", file: "IMG_2448.jpeg", caption: "Fajna fotka leżeliśmy sobie wspólnie" },
-      { day: 3, type: "image", file: "IMG_2161.jpeg", caption: "Dzień 3" },
-      { day: 4, type: "image", file: "IMG_2442.jpeg", caption: "Dzień 4" },
-      { day: 5, type: "image", file: "IMG_2446.jpeg", caption: "Dzień 5" },
-      { day: 6, type: "image", file: "IMG_2445.jpeg", caption: "Dzień 6" },
-      { day: 7, type: "image", file: "IMG_2161.jpeg", caption: "Dzień 7" },
-      { day: 8, type: "image", file: "IMG_2442.jpeg", caption: "Dzień 8" },
-      { day: 9, type: "video", file: "IMG_9492.mov", caption: "Dzień 9" },
-      { day: 10, type: "image", file: "IMG_2440.jpeg", caption: "Takie zdjęcie na dzisiaj. Wyświetla mi się na telefonie jak dzwonisz a lubię jak dzwonisz :*" },
-      { day: 11, type: "image", file: "IMG_2439.jpeg", caption: "Cudownego dnia dla pani szefowej" },
-      { day: 12, type: "image", file: "IMG_2438.jpeg", caption: "Taka fotka na dzisiaj przepyszne były!!!" },
-      { day: 13, type: "video", file: "IMG_0833.mov", caption: "Patrzyłem na zachód słońca i myślałem o tobie" },
-      { day: 14, type: "image", file: "IMG_2436.jpeg", caption: "Moja tapeta nie mogę przestać na nią patrzeć :pp" },
-      { day: 15, type: "image", file: "IMG_2435.jpeg", caption: "Majestatyczne zdjęcie kotka i kota" },
-      { day: 16, type: "image", file: "IMG_2434.jpeg", caption: "<333" },
-      { day: 17, type: "image", file: "IMG_2433.jpeg", caption: "Tutaj biedna moja zadrapala oko" },
-      { day: 18, type: "image", file: "IMG_2432.jpeg", caption: "Wiem ze nie lubisz ale fajne zdjęcie i super było z tobą w Ikei więc nie hejtuj!!!" },
-      { day: 19, type: "video", file: "Szpaku x Deemz - 1000 kobiet.mp4", caption: "Buziakiiiii" },
-      { day: 20, type: "image", file: "IMG_2430.jpeg", caption: "Romantycznie się kąpaliśmy przy świeczkach pp" },
-      { day: 21, type: "image", file: "IMG_2429.jpeg", caption: "Wielkie odliczanie dobrze że już jesteśmy w tym samym kraju" },
-      { day: 22, type: "video", file: "att.93hR9hl34nUzA6JYDQrt7Xv6GcLPdkKa2oQw-K1qFRk.mp4", caption: "Hahahah <33" },
-      { day: 23, type: "image", file: "IMG_2427.jpeg", caption: "Słuchałem sobie jazzu i myślałem o tobie" },
-      { day: 24, type: "image", file: "IMG_2423.jpeg", caption: "Wesołych świąt kocham cię bardzo <33" }
-    ];
+var sn=$("snow");
+for(var i=0;i<26;i++){
+  var f=document.createElement("i");
+  f.textContent="❄";
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(8+Math.random()*14)+"px";
+  f.style.animationDuration=(9+Math.random()*14)+"s";
+  f.style.animationDelay=(-Math.random()*20)+"s";
+  sn.appendChild(f);
+}
 
-    const gridEl = document.getElementById("calendarGrid");
-    const backdropEl = document.getElementById("modalBackdrop");
-    const modalTitleEl = document.getElementById("modalTitle");
-    const modalBodyEl = document.getElementById("modalBody");
-    const closeModalBtn = document.getElementById("closeModal");
-    const unlockToggle = document.getElementById("unlockAllToggle");
+var opened=new Set();
+try{
+  var raw=localStorage.getItem(OPENED_KEY);
+  if(raw){JSON.parse(raw).forEach(function(n){opened.add(Number(n))})}
+}catch(e){}
 
-    let openedDays = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+function markOpened(n){
+  opened.add(n);
+  try{localStorage.setItem(OPENED_KEY,JSON.stringify(Array.from(opened)))}catch(e){}
+}
 
-    function getCurrentAllowedDay() {
-      if (unlockToggle.checked) return 24;
-      const now = new Date();
-      if (now.getFullYear() > CALENDAR_YEAR || (now.getFullYear() === CALENDAR_YEAR && now.getMonth() > CALENDAR_MONTH)) {
-        return 24;
-      }
-      if (now.getFullYear() === CALENDAR_YEAR && now.getMonth() === CALENDAR_MONTH) {
-        return Math.min(24, Math.max(0, now.getDate()));
-      }
-      return 0;
-    }
+function today(){
+  var d=new Date();
+  if(d.getFullYear()<YEAR||(d.getFullYear()==YEAR&&d.getMonth()<MONTH))return 0;
+  if(d.getFullYear()>YEAR||d.getMonth()>MONTH)return 24;
+  return Math.min(24,d.getDate());
+}
 
-    function encodeFileName(name) {
-      return name.split("/").map(encodeURIComponent).join("/");
-    }
+function encodeSrc(file){
+  return encodeURI(file).replace(/#/g,"%23").replace(/\?/g,"%3F");
+}
 
-    function renderGrid() {
-      const allowedDay = getCurrentAllowedDay();
-      gridEl.innerHTML = "";
+function render(){
+  var t=today(),g=$("grid");
+  g.innerHTML="";
+  for(var n=1;n<=24;n++){(function(n){
+    var b=document.createElement("button");
+    b.type="button";
+    var locked=n>t,isToday=n===t,wasOpened=opened.has(n);
+    b.className="tile "+(locked?"locked":(isToday?"today":"past"));
+    b.innerHTML=(!locked&&wasOpened?'<span class="dot"></span>':"")+n+"<small>"+(locked?"🔒":(isToday?"DZIŚ":"✦"))+"</small>";
+    b.onclick=function(){if(n<=today())openDay(n)};
+    g.appendChild(b);
+  })(n)}
+}
 
-      for (const entry of ENTRIES) {
-        const isUnlocked = entry.day <= allowedDay;
-        const isOpened = openedDays.has(entry.day);
+function buildMedia(entry,n){
+  if(!entry||!entry.file)return null;
+  var src=encodeSrc(entry.file);
+  if(entry.type==="video"){
+    var v=document.createElement("video");
+    v.src=src;
+    v.controls=true;
+    v.playsInline=true;
+    v.setAttribute("webkit-playsinline","");
+    v.preload="metadata";
+    return v;
+  }
+  var img=document.createElement("img");
+  img.src=src;
+  img.alt="Dzień "+n;
+  return img;
+}
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `door ${isOpened ? "opened" : ""} ${!isUnlocked ? "locked" : ""}`;
-        btn.innerHTML = `
-          <span class="badge">${!isUnlocked ? "🔒" : entry.type === "video" ? "🎬" : isOpened ? "✨" : "🎁"}</span>
-          <span class="day-num">${entry.day}</span>
-          <span class="day-label">${!isUnlocked ? `${entry.day} gru` : isOpened ? "otwarte" : "otwórz"}</span>
-        `;
+function openDay(n){
+  var entry=DAYS[n]||{type:"image",file:"",text:"Niespodzianka jeszcze się szykuje… ✦"};
+  markOpened(n);
+  render();
 
-        btn.addEventListener("click", () => handleDoorClick(entry, isUnlocked));
-        gridEl.appendChild(btn);
-      }
-    }
+  var c=$("card");
+  c.innerHTML="";
 
-    function handleDoorClick(entry, isUnlocked) {
-      modalTitleEl.textContent = `Dzień ${entry.day} grudnia`;
+  var bk=document.createElement("button");
+  bk.type="button";
+  bk.className="btn back";
+  bk.textContent="← Wróć";
+  bk.onclick=function(){
+    var vid=c.querySelector("video");
+    if(vid)vid.pause();
+    $("view").classList.remove("open");
+  };
 
-      if (!isUnlocked) {
-        modalBodyEl.innerHTML = `
-          <p class="locked-msg">
-            To okienko otworzy się <strong>${entry.day} grudnia ${CALENDAR_YEAR}</strong>.<br />
-            Jeszcze chwilka cierpliwości!
-          </p>
-        `;
-        backdropEl.classList.add("active");
-        return;
-      }
+  var num=document.createElement("div");
+  num.className="n";
+  num.textContent=n;
 
-      openedDays.add(entry.day);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...openedDays]));
+  var lab=document.createElement("div");
+  lab.className="sub";
+  lab.textContent=n+" grudnia 2026 · dla Czesi";
 
-      const safeSrc = encodeFileName(entry.file);
-      const mediaHtml =
-        entry.type === "video"
-          ? `<video controls playsinline preload="metadata" src="${safeSrc}"></video>`
-          : `<img src="${safeSrc}" alt="Dzień ${entry.day}" loading="eager" />`;
+  c.appendChild(bk);
+  c.appendChild(num);
+  c.appendChild(lab);
 
-      modalBodyEl.innerHTML = `
-        <div class="media-box">${mediaHtml}</div>
-        <p class="caption">${escapeHtml(entry.caption)}</p>
-      `;
+  var m=buildMedia(entry,n);
+  if(m)c.appendChild(m);
 
-      backdropEl.classList.add("active");
-      renderGrid();
-    }
+  var p=document.createElement("p");
+  p.textContent=entry.text||"";
+  c.appendChild(p);
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+  $("view").classList.add("open");
+  $("view").scrollTop=0;
+}
 
-    function closeModal() {
-      const vid = modalBodyEl.querySelector("video");
-      if (vid) vid.pause();
-      backdropEl.classList.remove("active");
-    }
-
-    closeModalBtn.addEventListener("click", closeModal);
-    backdropEl.addEventListener("click", (e) => {
-      if (e.target === backdropEl) closeModal();
-    });
-    unlockToggle.addEventListener("change", renderGrid);
-
-    renderGrid();
-  </script>
+render();
+})();
+</script>
 </body>
 </html>
