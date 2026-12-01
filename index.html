@@ -56,7 +56,7 @@ textarea{min-height:80px;resize:vertical}
 <header>
 <svg class="cat" viewBox="0 0 64 52" fill="currentColor" aria-hidden="true"><path d="M8 4l12 10c4-2 20-2 24 0L56 4c2 8 2 16 0 22 4 6 4 14-2 20-6 5-14 6-22 6s-16-1-22-6C4 40 4 32 8 26 6 20 6 12 8 4z" opacity=".9"/><circle cx="24" cy="30" r="3" fill="#0f2a20"/><circle cx="40" cy="30" r="3" fill="#0f2a20"/><path d="M29 37h6l-3 4z" fill="#0f2a20"/></svg>
 <h1 id="title">Kalendarz dla Czesi</h1>
-<div class="sub">Miau Miau Miau</div>
+<div class="sub">24 małe niespodzianki na grudzień ✦ 2026</div>
 </header>
 <div class="grid" id="grid"></div>
 <div class="msg" id="status" style="text-align:center;margin-top:16px"></div>
@@ -110,7 +110,7 @@ function mediaEl(url,type){
 function openDay(n){var d=get(n),c=$("card");c.innerHTML="";
  var bk=document.createElement("button");bk.className="btn back";bk.textContent="← Wróć";bk.onclick=function(){var v=c.querySelector("video");if(v)v.pause();$("view").classList.remove("open")};
  var num=document.createElement("div");num.className="n";num.textContent=n;
- var lab=document.createElement("div");lab.className="sub";lab.textContent=n+" grudnia 2026 :** ";
+ var lab=document.createElement("div");lab.className="sub";lab.textContent=n+" grudnia 2026 · dla Czesi";
  c.appendChild(bk);c.appendChild(num);c.appendChild(lab);
  var m=mediaEl(d.url,d.type);if(m)c.appendChild(m);
  var p=document.createElement("p");p.textContent=d.text||"Niespodzianka jeszcze się szykuje… ✦";c.appendChild(p);
@@ -171,6 +171,11 @@ function openEditor(){var L=$("edList");L.innerHTML="";
   row.appendChild(rm);row.appendChild(sv);row.appendChild(ms);
   [h,ta,pv,fi,row].forEach(function(x){w.appendChild(x)});L.appendChild(w)})(n)}
  $("editor").classList.add("open");$("editor").scrollTop=0}
+
+var ed=$("editor");
+if(ed){var b=document.createElement("button");b.className="btn";b.textContent="Pobierz JSON";b.style.marginTop="12px";
+b.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([localStorage.getItem("kalendarz_czesi_v1")||"{}"],{type:"application/json"}));a.download="kalendarz-czesi.json";a.click()};
+ed.querySelector(".card").appendChild(b)}
 
 load();
 })();
