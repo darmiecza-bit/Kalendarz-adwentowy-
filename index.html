@@ -110,7 +110,7 @@ function mediaEl(url,type){
 function openDay(n){var d=get(n),c=$("card");c.innerHTML="";
  var bk=document.createElement("button");bk.className="btn back";bk.textContent="← Wróć";bk.onclick=function(){var v=c.querySelector("video");if(v)v.pause();$("view").classList.remove("open")};
  var num=document.createElement("div");num.className="n";num.textContent=n;
- var lab=document.createElement("div");lab.className="sub";lab.textContent=n+" grudnia 2026 · dla Czesi";
+ var lab=document.createElement("div");lab.className="sub";lab.textContent=n+" grudnia 2026 :** ";
  c.appendChild(bk);c.appendChild(num);c.appendChild(lab);
  var m=mediaEl(d.url,d.type);if(m)c.appendChild(m);
  var p=document.createElement("p");p.textContent=d.text||"Niespodzianka jeszcze się szykuje… ✦";c.appendChild(p);
