@@ -33,13 +33,18 @@ h1{margin:6px 0 4px;font-weight:400;font-size:2rem;color:var(--gold2);letter-spa
 .sub{color:var(--mute);font-size:.95rem;font-style:italic}
 .cat{width:56px;height:46px;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.tile{aspect-ratio:1;border-radius:14px;border:1px solid rgba(217,180,95,.35);background:var(--tile);color:var(--gold2);font:inherit;font-size:1.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform .15s}
+.tile{aspect-ratio:1;border-radius:14px;border:1px solid rgba(217,180,95,.35);background:var(--tile);color:var(--gold2);font:inherit;font-size:1.9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;cursor:pointer;transition:transform .15s;overflow:hidden}
 .tile:active{transform:scale(.95)}
-.tile small{font-size:.6rem;color:var(--mute);margin-top:3px;letter-spacing:.06em;padding:0 4px;text-align:center}
+.tile small{font-size:.6rem;color:var(--mute);margin-top:3px;letter-spacing:.06em;padding:0 4px;text-align:center;position:relative;z-index:2}
 .tile.past{background:linear-gradient(160deg,#245640,var(--tile))}
 .tile.today{border:2px solid var(--gold);box-shadow:0 0 18px rgba(240,217,148,.55);animation:pulse 2.4s ease-in-out infinite}
-.tile.locked{background:var(--lock);color:#5f7d6c;border-color:rgba(255,255,255,.08)}
-.tile .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tile.locked{background:linear-gradient(155deg,#183825,#11291b);color:#fff6e0;border-color:rgba(217,180,95,.35)}
+.tile.locked::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:11px;transform:translateX(-50%);background:linear-gradient(90deg,#991b1b,#dc2626,#991b1b);border-left:1px solid rgba(240,217,148,.45);border-right:1px solid rgba(240,217,148,.45);box-shadow:0 0 10px rgba(220,38,38,.35);pointer-events:none;z-index:1}
+.tile.locked::after{content:"";position:absolute;left:0;right:0;top:50%;height:11px;transform:translateY(-50%);background:linear-gradient(180deg,#991b1b,#dc2626,#991b1b);border-top:1px solid rgba(240,217,148,.45);border-bottom:1px solid rgba(240,217,148,.45);box-shadow:0 0 10px rgba(220,38,38,.35);pointer-events:none;z-index:1}
+.tile.locked .ribbon-bow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.95rem;line-height:1;color:#fecaca;text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none;z-index:2}
+.tile.locked .day-txt{position:relative;z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.tile.locked small{color:#f5e6c4;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.tile .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--gold);z-index:2}
 @keyframes pulse{50%{box-shadow:0 0 6px rgba(240,217,148,.25)}}
 .view{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%);overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px));display:none}
 .view.open{display:block}
@@ -215,7 +220,8 @@ function render(){var t=today(),g=$("grid"),nowMs=Date.now(),nextLocked=(t<24)?(
   b.type="button";
   b.className="tile "+(locked?"locked":(n===t?"today":"past"));
   var subLabel=locked?tileLockLabel(n,nextLocked,nowMs):(n===t?"DZIŚ":"✦");
-  b.innerHTML=(locked?"":(d.text||d.url?'<span class="dot"></span>':""))+n+"<small>"+subLabel+"</small>";
+  var bowHtml=locked?'<span class="ribbon-bow" aria-hidden="true">🎀</span>':"";
+  b.innerHTML=(locked?"":(d.text||d.url?'<span class="dot"></span>':""))+bowHtml+'<span class="day-txt">'+n+"</span><small>"+subLabel+"</small>";
   b.onclick=function(){openDay(n)};
   g.appendChild(b)})(n)}}
 
