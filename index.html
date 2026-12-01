@@ -81,8 +81,8 @@ textarea{min-height:80px;resize:vertical}
 <script>
 (function(){
 var YEAR=2026,MONTH=11,DAY1="Hej kotku mądralo zrobiłem taki kalendarz dla ciebie miłego otwierania :pp";
-var PIN="01234",MAXVID=45*1024*1024,STORE_KEY="kalendarz_czesi_v1";
-var data={},$=function(i){return document.getElementById(i)};
+var PIN="01234",MAXVID=45*1024*1024,STORE_KEY="kalendarz_czesi_v1",DB_NAME="KalendarzCzesiDB",STORE_NAME="days";
+var data={},db=null,$=function(i){return document.getElementById(i)};
 
 var sn=$("snow");for(var i=0;i<26;i++){var f=document.createElement("i");f.textContent="❄";f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(9+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*20)+"s";sn.appendChild(f)}
 
@@ -92,16 +92,25 @@ function today(){var d=new Date();
  return d.getDate()}
 function get(n){var d=data[n];if(d)return d;return n===1?{text:DAY1,url:"",type:""}:{text:"",url:"",type:""}}
 
+function updateStatus(){
+ var count=0,mb=0;
+ for(var n=1;n<=24;n++){if(data[n]&&(data[n].text||data[n].url))count++}
+ try{mb=(JSON.stringify(data).length/(1024*1024)).toFixed(2)}catch(e){}
+ $("status").textContent="Zapisane dni (IndexedDB): "+count+"/24 ("+mb+" MB)";
+}
+
 function render(){var t=today(),g=$("grid");g.innerHTML="";
  for(var n=1;n<=24;n++){(function(n){
   var b=document.createElement("button"),d=get(n);
   b.className="tile "+(n>t?"locked":(n===t?"today":"past"));
   b.innerHTML=(n>t?"":(d.text||d.url?'<span class="dot"></span>':""))+n+"<small>"+(n>t?"🔒":(n===t?"DZIŚ":"✦"))+"</small>";
   b.onclick=function(){if(n<=today())openDay(n)};
-  g.appendChild(b)})(n)}}
+  g.appendChild(b)})(n)}
+ updateStatus();
+}
 
 function mediaEl(url,type){
- if(!/^https?:\/\/|^data:image\/|^blob:/.test(url))return null;
+ if(!/^https?:\/\/|^data:image\/|^data:video\//.test(url))return null;
  var e;
  if(type==="video"){e=document.createElement("video");e.src=url;e.controls=true;e.playsInline=true;e.preload="metadata"}
  else{e=document.createElement("img");e.src=url;e.alt=""}
@@ -116,12 +125,60 @@ function openDay(n){var d=get(n),c=$("card");c.innerHTML="";
  var p=document.createElement("p");p.textContent=d.text||"Niespodzianka jeszcze się szykuje… ✦";c.appendChild(p);
  $("view").classList.add("open");$("view").scrollTop=0}
 
-function load(){
- try{var raw=localStorage.getItem(STORE_KEY);if(raw){var parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object")data=parsed}}catch(e){}
- if(!$("view").classList.contains("open"))render()}
+function openDB(){
+ return new Promise(function(resolve,reject){
+  if(!window.indexedDB){reject(new Error("Brak IndexedDB"));return}
+  var req=indexedDB.open(DB_NAME,1);
+  req.onupgradeneeded=function(e){
+   var d=e.target.result;
+   if(!d.objectStoreNames.contains(STORE_NAME)){d.createObjectStore(STORE_NAME)}
+  };
+  req.onsuccess=function(e){db=e.target.result;resolve(db)};
+  req.onerror=function(){reject(req.error)};
+ });
+}
+
+function dbGetAll(){
+ return openDB().then(function(d){
+  return new Promise(function(resolve,reject){
+   var tx=d.transaction(STORE_NAME,"readonly");
+   var st=tx.objectStore(STORE_NAME);
+   var req=st.get("allDays");
+   req.onsuccess=function(){resolve(req.result||null)};
+   req.onerror=function(){reject(req.error)};
+  });
+ });
+}
+
+function dbSaveAll(obj){
+ return openDB().then(function(d){
+  return new Promise(function(resolve,reject){
+   var tx=d.transaction(STORE_NAME,"readwrite");
+   var st=tx.objectStore(STORE_NAME);
+   var req=st.put(obj,"allDays");
+   req.onsuccess=function(){resolve(true)};
+   req.onerror=function(){reject(req.error)};
+  });
+ });
+}
 
 function persist(){
- try{localStorage.setItem(STORE_KEY,JSON.stringify(data));return true}catch(e){return false}}
+ return dbSaveAll(data).then(function(){updateStatus();return true}).catch(function(){return false});
+}
+
+function load(){
+ dbGetAll().then(function(saved){
+  if(saved&&typeof saved==="object"){data=saved}
+  else{
+   try{var raw=localStorage.getItem(STORE_KEY);if(raw){var parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object")data=parsed}}catch(e){}
+  }
+  if(!data[1]){data[1]={text:DAY1,url:"",type:""};persist()}
+  if(!$("view").classList.contains("open"))render();
+ }).catch(function(){
+  if(!data[1]){data[1]={text:DAY1,url:"",type:""}}
+  if(!$("view").classList.contains("open"))render();
+ });
+}
 
 var clicks=0,ct;
 $("title").onclick=function(){clicks++;clearTimeout(ct);ct=setTimeout(function(){clicks=0},2500);
@@ -133,20 +190,27 @@ $("edClose").onclick=function(){$("editor").classList.remove("open")};
 
 function compressToDataUrl(file){return new Promise(function(res,rej){
  var u=URL.createObjectURL(file),im=new Image();im.onerror=function(){URL.revokeObjectURL(u);rej()};
- im.onload=function(){var w=Math.min(720,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement("canvas");cv.width=w;cv.height=h;
+ im.onload=function(){var w=Math.min(900,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement("canvas");cv.width=w;cv.height=h;
   cv.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
-  try{res(cv.toDataURL("image/jpeg",0.7))}catch(e){rej()}};
+  try{res(cv.toDataURL("image/jpeg",0.75))}catch(e){rej()}};
  im.src=u})}
 
+function fileToDataUrl(file){return new Promise(function(res,rej){
+ var fr=new FileReader();
+ fr.onload=function(){res(fr.result)};
+ fr.onerror=function(){rej(fr.error)};
+ fr.readAsDataURL(file);
+})}
+
 function openEditor(){var L=$("edList");L.innerHTML="";
- $("edNote").textContent="Wybierz dzień, wpisz tekst, dodaj zdjęcie lub filmik i kliknij Zapisz.";
+ $("edNote").textContent="Wszystkie dni zapisują się w IndexedDB w przeglądarce. Kliknij Zapisz przy każdym dniu, a na dole pobierz JSON.";
  for(var n=1;n<=24;n++){(function(n){
-  var d=get(n),cur={text:d.text,url:d.url,type:d.type,pendingUrl:"",pendingType:"",local:""};
+  var d=get(n),cur={text:d.text,url:d.url,type:d.type,pendingUrl:"",pendingType:""};
   var w=document.createElement("div");w.className="ed";
   var h=document.createElement("h3");h.textContent="Dzień "+n;
   var ta=document.createElement("textarea");ta.value=cur.text;ta.placeholder="Krótki tekst dla Czesi";
   var pv=document.createElement("div");
-  function mediaPrev(){pv.innerHTML="";var s=cur.local||cur.pendingUrl||cur.url;if(!s)return;var e;
+  function mediaPrev(){pv.innerHTML="";var s=cur.pendingUrl||cur.url;if(!s)return;var e;
    if((cur.pendingType||cur.type)==="video"){e=document.createElement("video");e.src=s;e.controls=true;e.playsInline=true;e.preload="metadata"}else{e=document.createElement("img");e.src=s;e.alt=""}
    pv.appendChild(e)}
   mediaPrev();
@@ -154,27 +218,38 @@ function openEditor(){var L=$("edList");L.innerHTML="";
   fi.onchange=function(){var f=fi.files[0];if(!f)return;ms.textContent="";
    if(f.type.indexOf("video/")===0){
     if(f.size>MAXVID){ms.textContent="Filmik za duży (max 45 MB)";fi.value="";return}
-    cur.pendingType="video";cur.local=URL.createObjectURL(f);cur.pendingUrl=cur.local;mediaPrev()}
-   else{ms.textContent="Przygotowuję zdjęcie…";compressToDataUrl(f).then(function(dataUrl){
-    cur.pendingType="image";cur.pendingUrl=dataUrl;cur.local="";ms.textContent="";mediaPrev()
-   }).catch(function(){ms.textContent="Nie udało się wczytać zdjęcia"})}};
+    ms.textContent="Wczytuję filmik…";
+    fileToDataUrl(f).then(function(dataUrl){
+     cur.pendingType="video";cur.pendingUrl=dataUrl;ms.textContent="";mediaPrev();
+    }).catch(function(){ms.textContent="Nie udało się wczytać filmiku"});
+   }else{
+    ms.textContent="Przygotowuję zdjęcie…";
+    compressToDataUrl(f).then(function(dataUrl){
+     cur.pendingType="image";cur.pendingUrl=dataUrl;ms.textContent="";mediaPrev();
+    }).catch(function(){ms.textContent="Nie udało się wczytać zdjęcia"});
+   }};
   var row=document.createElement("div");row.className="row";
-  var rm=document.createElement("button");rm.className="btn";rm.textContent="Usuń media";rm.onclick=function(){cur.pendingUrl="";cur.pendingType="";cur.url="";cur.type="";cur.local="";fi.value="";mediaPrev()};
+  var rm=document.createElement("button");rm.className="btn";rm.textContent="Usuń media";rm.onclick=function(){cur.pendingUrl="";cur.pendingType="";cur.url="";cur.type="";fi.value="";mediaPrev()};
   var sv=document.createElement("button");sv.className="btn fill";sv.textContent="Zapisz";
   var ms=document.createElement("span");ms.className="msg";
   sv.onclick=function(){
    var finalUrl=cur.pendingUrl||cur.url;
    var finalType=finalUrl?(cur.pendingType||cur.type):"";
+   var prev=data[n];
    data[n]={text:ta.value,url:finalUrl,type:finalType};
-   if(persist()){cur.url=finalUrl;cur.type=finalType;cur.pendingUrl="";cur.pendingType="";cur.local="";ms.textContent="Zapisano ✓";render()}
-   else{ms.textContent="Za dużo danych w przeglądarce — wybierz mniejsze zdjęcie"}};
+   ms.textContent="Zapisuję…";
+   persist().then(function(ok){
+    if(ok){cur.url=finalUrl;cur.type=finalType;cur.pendingUrl="";cur.pendingType="";ms.textContent="Zapisano ✓";render()}
+    else{data[n]=prev||{text:"",url:"",type:""};ms.textContent="Błąd zapisu w IndexedDB"}
+   });
+  };
   row.appendChild(rm);row.appendChild(sv);row.appendChild(ms);
   [h,ta,pv,fi,row].forEach(function(x){w.appendChild(x)});L.appendChild(w)})(n)}
  $("editor").classList.add("open");$("editor").scrollTop=0}
 
 var ed=$("editor");
 if(ed){var b=document.createElement("button");b.className="btn";b.textContent="Pobierz JSON";b.style.marginTop="12px";
-b.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([localStorage.getItem("kalendarz_czesi_v1")||"{}"],{type:"application/json"}));a.download="kalendarz-czesi.json";a.click()};
+b.onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="kalendarz-czesi.json";a.click()};
 ed.querySelector(".card").appendChild(b)}
 
 load();
@@ -182,4 +257,3 @@ load();
 </script>
 </body>
 </html>
-
