@@ -79,21 +79,13 @@ textarea{min-height:80px;resize:vertical}
 </div></div>
 
 <script>
-// =====================================================================
-// KONFIGURACJA Supabase
-const SUPABASE_URL = "https://pwtakivlqrhygwqrohzr.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3dGFraXZscXJoeWd3cXJvaHpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjQ5MzksImV4cCI6MjExMTcwMDkzOX0.2Ar88GFsEoitx0KW2iE7cxZRr0Bm_FKn1jFz8Yvs61E";
-const TABLE = "days", BUCKET = "media";
-// =====================================================================
 (function(){
 var YEAR=2026,MONTH=11,DAY1="Hej kotku mądralo zrobiłem taki kalendarz dla ciebie miłego otwierania :pp";
-var PIN="01234",MAXVID=45*1024*1024;
-var CFG=!!(SUPABASE_URL&&SUPABASE_ANON_KEY);
+var PIN="01234",MAXVID=45*1024*1024,STORE_KEY="kalendarz_czesi_v1";
 var data={},$=function(i){return document.getElementById(i)};
 
 var sn=$("snow");for(var i=0;i<26;i++){var f=document.createElement("i");f.textContent="❄";f.style.left=Math.random()*100+"%";f.style.fontSize=(8+Math.random()*14)+"px";f.style.animationDuration=(9+Math.random()*14)+"s";f.style.animationDelay=(-Math.random()*20)+"s";sn.appendChild(f)}
 
-function H(x){var h={apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY};for(var k in x)h[k]=x[k];return h}
 function today(){var d=new Date();
  if(d.getFullYear()<YEAR||(d.getFullYear()==YEAR&&d.getMonth()<MONTH))return 0;
  if(d.getFullYear()>YEAR||d.getMonth()>MONTH)return 99;
@@ -109,7 +101,7 @@ function render(){var t=today(),g=$("grid");g.innerHTML="";
   g.appendChild(b)})(n)}}
 
 function mediaEl(url,type){
- if(!/^https:\/\//.test(url))return null;
+ if(!/^https?:\/\/|^data:image\/|^blob:/.test(url))return null;
  var e;
  if(type==="video"){e=document.createElement("video");e.src=url;e.controls=true;e.playsInline=true;e.preload="metadata"}
  else{e=document.createElement("img");e.src=url;e.alt=""}
@@ -124,14 +116,12 @@ function openDay(n){var d=get(n),c=$("card");c.innerHTML="";
  var p=document.createElement("p");p.textContent=d.text||"Niespodzianka jeszcze się szykuje… ✦";c.appendChild(p);
  $("view").classList.add("open");$("view").scrollTop=0}
 
-function load(){if(!CFG)return;
- fetch(SUPABASE_URL+"/rest/v1/"+TABLE+"?select=day,text,media_url,media_type",{headers:H(),cache:"no-store"})
- .then(function(r){if(!r.ok)throw 0;return r.json()})
- .then(function(rows){rows.forEach(function(r){data[r.day]={text:String(r.text||""),url:String(r.media_url||""),type:String(r.media_type||"")}});
-  if(!$("view").classList.contains("open"))render()})
- .catch(function(){})}
-document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
-setInterval(load,60000);
+function load(){
+ try{var raw=localStorage.getItem(STORE_KEY);if(raw){var parsed=JSON.parse(raw);if(parsed&&typeof parsed==="object")data=parsed}}catch(e){}
+ if(!$("view").classList.contains("open"))render()}
+
+function persist(){
+ try{localStorage.setItem(STORE_KEY,JSON.stringify(data));return true}catch(e){return false}}
 
 var clicks=0,ct;
 $("title").onclick=function(){clicks++;clearTimeout(ct);ct=setTimeout(function(){clicks=0},2500);
@@ -141,63 +131,48 @@ function tryPin(){if($("pin").value===PIN){$("pinModal").classList.remove("open"
 $("pinOk").onclick=tryPin;$("pin").onkeydown=function(e){if(e.key==="Enter")tryPin()};
 $("edClose").onclick=function(){$("editor").classList.remove("open")};
 
-function compress(file){return new Promise(function(res,rej){
- var u=URL.createObjectURL(file),im=new Image();im.onerror=rej;
- im.onload=function(){var w=Math.min(800,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement("canvas");cv.width=w;cv.height=h;
+function compressToDataUrl(file){return new Promise(function(res,rej){
+ var u=URL.createObjectURL(file),im=new Image();im.onerror=function(){URL.revokeObjectURL(u);rej()};
+ im.onload=function(){var w=Math.min(720,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement("canvas");cv.width=w;cv.height=h;
   cv.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
-  cv.toBlob(function(b){b?res(b):rej()},"image/jpeg",.75)};
+  try{res(cv.toDataURL("image/jpeg",0.7))}catch(e){rej()}};
  im.src=u})}
 
-function upload(n,blob,ext){
- var path="day_"+n+"_"+Date.now()+"."+ext;
- return fetch(SUPABASE_URL+"/storage/v1/object/"+BUCKET+"/"+path,{method:"POST",headers:H({"Content-Type":blob.type||"application/octet-stream","x-upsert":"true"}),body:blob})
- .then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error("upload "+r.status+": "+(t||""))});return SUPABASE_URL+"/storage/v1/object/public/"+BUCKET+"/"+path})}
-
-function saveRow(n,text,url,type){
- var payload={day:n,text:text,media_url:url,media_type:type,updated_at:new Date().toISOString()};
- return fetch(SUPABASE_URL+"/rest/v1/"+TABLE+"?day=eq."+n,{
-  method:"PATCH",
-  headers:H({"Content-Type":"application/json",Prefer:"return=minimal"}),
-  body:JSON.stringify(payload)
- }).then(function(r){
-  if(r.ok)return;
-  return r.text().then(function(t){throw new Error("zapis "+r.status+": "+(t||""))});
- })}
-
 function openEditor(){var L=$("edList");L.innerHTML="";
- $("edNote").textContent=CFG?"Wybierz dzień, wpisz tekst, dodaj zdjęcie lub filmik (max 45 MB) i kliknij Zapisz.":"Uzupełnij SUPABASE_URL i SUPABASE_ANON_KEY na górze skryptu — bez tego zapis nie działa.";
+ $("edNote").textContent="Wybierz dzień, wpisz tekst, dodaj zdjęcie lub filmik i kliknij Zapisz.";
  for(var n=1;n<=24;n++){(function(n){
-  var d=get(n),cur={text:d.text,url:d.url,type:d.type,blob:null,ext:"",local:""};
+  var d=get(n),cur={text:d.text,url:d.url,type:d.type,pendingUrl:"",pendingType:"",local:""};
   var w=document.createElement("div");w.className="ed";
   var h=document.createElement("h3");h.textContent="Dzień "+n;
   var ta=document.createElement("textarea");ta.value=cur.text;ta.placeholder="Krótki tekst dla Czesi";
   var pv=document.createElement("div");
-  function mediaPrev(){pv.innerHTML="";var s=cur.local||cur.url;if(!s)return;var e;
-   if(cur.type==="video"){e=document.createElement("video");e.src=s;e.controls=true;e.playsInline=true;e.preload="metadata"}else{e=document.createElement("img");e.src=s;e.alt=""}
+  function mediaPrev(){pv.innerHTML="";var s=cur.local||cur.pendingUrl||cur.url;if(!s)return;var e;
+   if((cur.pendingType||cur.type)==="video"){e=document.createElement("video");e.src=s;e.controls=true;e.playsInline=true;e.preload="metadata"}else{e=document.createElement("img");e.src=s;e.alt=""}
    pv.appendChild(e)}
   mediaPrev();
   var fi=document.createElement("input");fi.type="file";fi.accept="image/*,video/*";
   fi.onchange=function(){var f=fi.files[0];if(!f)return;ms.textContent="";
    if(f.type.indexOf("video/")===0){
     if(f.size>MAXVID){ms.textContent="Filmik za duży (max 45 MB)";fi.value="";return}
-    cur.blob=f;cur.type="video";cur.ext=f.type.indexOf("quicktime")>-1?"mov":(f.type.indexOf("webm")>-1?"webm":"mp4");cur.local=URL.createObjectURL(f);mediaPrev()}
-   else{ms.textContent="Zmniejszam zdjęcie…";compress(f).then(function(b){cur.blob=b;cur.type="image";cur.ext="jpg";cur.local=URL.createObjectURL(b);ms.textContent="";mediaPrev()}).catch(function(){ms.textContent="Nie udało się wczytać zdjęcia"})}};
+    cur.pendingType="video";cur.local=URL.createObjectURL(f);cur.pendingUrl=cur.local;mediaPrev()}
+   else{ms.textContent="Przygotowuję zdjęcie…";compressToDataUrl(f).then(function(dataUrl){
+    cur.pendingType="image";cur.pendingUrl=dataUrl;cur.local="";ms.textContent="";mediaPrev()
+   }).catch(function(){ms.textContent="Nie udało się wczytać zdjęcia"})}};
   var row=document.createElement("div");row.className="row";
-  var rm=document.createElement("button");rm.className="btn";rm.textContent="Usuń media";rm.onclick=function(){cur.blob=null;cur.url="";cur.type="";cur.local="";fi.value="";mediaPrev()};
+  var rm=document.createElement("button");rm.className="btn";rm.textContent="Usuń media";rm.onclick=function(){cur.pendingUrl="";cur.pendingType="";cur.url="";cur.type="";cur.local="";fi.value="";mediaPrev()};
   var sv=document.createElement("button");sv.className="btn fill";sv.textContent="Zapisz";
   var ms=document.createElement("span");ms.className="msg";
-  sv.onclick=function(){if(!CFG){ms.textContent="Brak konfiguracji Supabase";return}
-   ms.textContent="Zapisuję…";sv.disabled=true;cur.text=ta.value;
-   (cur.blob?upload(n,cur.blob,cur.ext):Promise.resolve(cur.url))
-   .then(function(url){cur.url=url;return saveRow(n,cur.text,url,url?cur.type:"")})
-   .then(function(){data[n]={text:cur.text,url:cur.url,type:cur.url?cur.type:""};cur.blob=null;cur.local="";ms.textContent="Zapisano ✓";render()})
-   .catch(function(e){ms.textContent="Nie zapisano ("+(e&&e.message||"błąd")+")"})
-   .then(function(){sv.disabled=false})};
+  sv.onclick=function(){
+   var finalUrl=cur.pendingUrl||cur.url;
+   var finalType=finalUrl?(cur.pendingType||cur.type):"";
+   data[n]={text:ta.value,url:finalUrl,type:finalType};
+   if(persist()){cur.url=finalUrl;cur.type=finalType;cur.pendingUrl="";cur.pendingType="";cur.local="";ms.textContent="Zapisano ✓";render()}
+   else{ms.textContent="Za dużo danych w przeglądarce — wybierz mniejsze zdjęcie"}};
   row.appendChild(rm);row.appendChild(sv);row.appendChild(ms);
   [h,ta,pv,fi,row].forEach(function(x){w.appendChild(x)});L.appendChild(w)})(n)}
  $("editor").classList.add("open");$("editor").scrollTop=0}
 
-render();load();
+load();
 })();
 </script>
 </body>
