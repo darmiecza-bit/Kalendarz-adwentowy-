@@ -43,6 +43,24 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   75%{opacity:.9;transform:translateY(-6px) scale(1)}
   100%{opacity:0;transform:translateY(-14px) scale(.98)}
 }
+.santa-knock-overlay{position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.santa-knock-actor{font-size:74px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.55));animation:santaSneakKnock 1.75s cubic-bezier(.22,.8,.36,1) forwards}
+.santa-knock-tap{position:absolute;width:82px;height:82px;border-radius:999px;border:2px solid rgba(255,224,140,.88);opacity:0;animation:santaKnockRing 1.75s ease-out forwards}
+@keyframes santaSneakKnock{
+  0%{transform:translateX(120vw) translateY(18px) rotate(-12deg) scale(.9);opacity:0}
+  20%{opacity:1}
+  45%{transform:translateX(0) translateY(0) rotate(0deg) scale(1);opacity:1}
+  55%{transform:translateX(-12px) translateY(-6px) rotate(-9deg) scale(1.14)}
+  65%{transform:translateX(8px) translateY(4px) rotate(7deg) scale(.96)}
+  75%{transform:translateX(-5px) translateY(-2px) rotate(-4deg) scale(1.05)}
+  100%{transform:translateX(-120vw) translateY(-14px) rotate(-14deg) scale(.9);opacity:0}
+}
+@keyframes santaKnockRing{
+  0%, 50%{opacity:0;transform:scale(.4)}
+  60%{opacity:.92;transform:scale(1)}
+  85%{opacity:0;transform:scale(1.6)}
+  100%{opacity:0;transform:scale(1.75)}
+}
 main{position:relative;z-index:1;max-width:500px;margin:0 auto;padding:22px 16px 40px}
 header{text-align:center;margin-bottom:20px}
 h1{margin:6px 0 4px;font-weight:400;font-size:2rem;color:var(--gold2);letter-spacing:.03em;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -196,7 +214,7 @@ var GENERIC_TEASES=[
   "Tu się czai tajemnica, nie podglądaj!",
   "Kotek pilnuje, żeby otworzyć w odpowiednim dniu"
 ];
-var data={},openedMap={},countdownTimer=null,meowTimer=null,audioCtx=null,currentDay=null,$=function(i){return document.getElementById(i)};
+var data={},openedMap={},countdownTimer=null,meowTimer=null,santaTimer=null,audioCtx=null,currentDay=null,$=function(i){return document.getElementById(i)};
 
 function haptic(pattern){
   try{
@@ -368,6 +386,23 @@ if($("catBtn")){
   $("catBtn").addEventListener("click",triggerMeow);
 }
 
+function clearSantaKnock(){
+  if(santaTimer){clearTimeout(santaTimer);santaTimer=null;}
+  var existing=document.getElementById("santaKnockOverlay");
+  if(existing&&existing.parentNode)existing.parentNode.removeChild(existing);
+}
+
+function playSantaKnock(){
+  clearSantaKnock();
+  var wrap=document.createElement("div");
+  wrap.id="santaKnockOverlay";
+  wrap.className="santa-knock-overlay";
+  wrap.innerHTML='<div class="santa-knock-tap"></div><div class="santa-knock-actor">🎅</div>';
+  document.body.appendChild(wrap);
+  haptic([35,45,35]);
+  santaTimer=setTimeout(clearSantaKnock,1800);
+}
+
 function fillSnow(el,count){
   if(!el)return;
   el.innerHTML="";
@@ -504,6 +539,7 @@ function resetCardDrag(){
 
 function closeDayView(){
   clearCountdown();
+  clearSantaKnock();
   pauseActiveVideo();
   resetCardDrag();
   currentDay=null;
@@ -512,6 +548,7 @@ function closeDayView(){
 
 function openDay(n){var d=get(n),c=$("card"),t=today();c.innerHTML="";
  clearCountdown();
+ clearSantaKnock();
  pauseActiveVideo();
  resetCardDrag();
  currentDay=n;
@@ -592,6 +629,7 @@ function openDay(n){var d=get(n),c=$("card"),t=today();c.innerHTML="";
  c.appendChild(nav);
 
  spawnKisses(n===24);
+ if(n===6)playSantaKnock();
  $("view").classList.add("open");$("view").scrollTop=0}
 
 (function initCardSwipe(){
