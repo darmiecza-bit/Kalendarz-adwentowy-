@@ -143,66 +143,45 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   100%{transform:translateY(-46px) translateX(36px) rotate(42deg);opacity:0}
 }
 
-/* Animacja finałowa dnia 24 */
-.day24-intro{
+/* Finałowa animacja Canvas dnia 24: kominek + choinka + czarno-biały kociak + gwiazda 3D */
+.d24-canvas-overlay{
   position:fixed;
   inset:0;
-  z-index:66;
+  z-index:68;
+  background:#06130d;
+  transition:opacity .7s ease;
+}
+.d24-canvas-overlay.fade-out{
+  opacity:0;
   pointer-events:none;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:radial-gradient(circle at 50% 42%,rgba(217,180,95,.22),rgba(8,24,17,.92) 72%);
-  animation:d24CurtainOut .95s ease-in-out 2.55s forwards;
 }
-@keyframes d24CurtainOut{
-  0%{opacity:1;transform:scale(1)}
-  100%{opacity:0;transform:scale(1.08)}
+.d24-canvas-overlay canvas{
+  display:block;
+  width:100%;
+  height:100%;
 }
-.d24-star-wrap{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
-  padding:0 20px;
-  text-align:center;
-  animation:d24StarEntrance 2.55s cubic-bezier(.22,.84,.36,1) forwards;
-}
-@keyframes d24StarEntrance{
-  0%{opacity:0;transform:translateY(28px) scale(.72)}
-  25%{opacity:1;transform:translateY(0) scale(1.05)}
-  78%{opacity:1;transform:translateY(-4px) scale(1)}
-  100%{opacity:0;transform:translateY(-24px) scale(1.16)}
-}
-.d24-star{
-  font-size:74px;
-  line-height:1;
+.d24-skip-btn{
+  position:fixed;
+  top:calc(14px + env(safe-area-inset-top,0px));
+  right:14px;
+  z-index:69;
+  background:rgba(12,33,24,.76);
+  border:1px solid rgba(240,217,148,.62);
   color:var(--gold2);
-  filter:drop-shadow(0 0 24px rgba(240,217,148,.85));
-  animation:d24PulseStar 1.2s ease-in-out infinite alternate;
+  padding:8px 15px;
+  border-radius:999px;
+  font:inherit;
+  font-size:.88rem;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 4px 16px rgba(0,0,0,.45);
 }
-@keyframes d24PulseStar{
-  0%{transform:rotate(-8deg) scale(.96)}
-  100%{transform:rotate(8deg) scale(1.08)}
-}
-.d24-banner{
-  font-size:1.55rem;
-  color:var(--gold2);
-  letter-spacing:.04em;
-  text-shadow:0 4px 18px rgba(0,0,0,.75);
-}
-.card.d24-reveal{
-  animation:d24CardArrive .9s cubic-bezier(.22,.84,.36,1) 2.55s both;
-}
-@keyframes d24CardArrive{
-  0%{opacity:0;transform:translateY(22px) scale(.96)}
-  100%{opacity:1;transform:translateY(0) scale(1)}
-}
+.d24-skip-btn:active{transform:scale(.95)}
 
-/* Układ kolażu 24 grudnia: pełny rozmiar na stronę + 4 narożne kafelki w ramkach */
+/* Układ kolażu 24 grudnia: na całą stronę + pionowe ozdoby świąteczne po bokach */
 .view.d24-view{
-  padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(12px + env(safe-area-inset-bottom,0px));
+  padding:calc(4px + env(safe-area-inset-top,0px)) 4px calc(10px + env(safe-area-inset-bottom,0px));
 }
 .card.d24-card{
   max-width:100%;
@@ -211,15 +190,15 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
 .d24-collage-wrap{
   position:relative;
   width:100%;
-  max-width:480px;
-  margin:10px auto 8px;
-  padding:14px 12px;
+  max-width:500px;
+  margin:6px auto 6px;
+  padding:14px 20px;
 }
 .d24-main-box{
   position:relative;
-  width:90%;
+  width:95%;
   aspect-ratio:3/4;
-  max-height:62vh;
+  max-height:68vh;
   margin:0 auto;
   border-radius:18px;
   border:2px solid var(--gold);
@@ -240,8 +219,8 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
 }
 .d24-corner{
   position:absolute;
-  width:92px;
-  height:92px;
+  width:98px;
+  height:98px;
   padding:0;
   border-radius:15px;
   border:2px solid var(--gold2);
@@ -268,10 +247,10 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   border-radius:0;
   display:block;
 }
-.d24-c-tl{top:0;left:0;transform:rotate(-5deg)}
-.d24-c-tr{top:0;right:0;transform:rotate(5deg)}
-.d24-c-bl{bottom:0;left:0;transform:rotate(4deg)}
-.d24-c-br{bottom:0;right:0;transform:rotate(-4deg)}
+.d24-c-tl{top:0;left:6px;transform:rotate(-5deg)}
+.d24-c-tr{top:0;right:6px;transform:rotate(5deg)}
+.d24-c-bl{bottom:0;left:6px;transform:rotate(4deg)}
+.d24-c-br{bottom:0;right:6px;transform:rotate(-4deg)}
 .d24-c-tl:hover{transform:rotate(-2deg) scale(1.06)}
 .d24-c-tr:hover{transform:rotate(2deg) scale(1.06)}
 .d24-c-bl:hover{transform:rotate(1deg) scale(1.06)}
@@ -281,8 +260,8 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   position:absolute;
   pointer-events:none;
   z-index:5;
-  line-height:1;
-  filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));
+  line-height:1.15;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
 }
 .d24-orn-top{
   top:-12px;
@@ -302,26 +281,37 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   align-items:center;
   gap:8px;
 }
-.d24-orn-left{
-  top:50%;
-  left:-2px;
-  transform:translateY(-50%) rotate(-12deg);
-  font-size:1.4rem;
-  animation:ornSwing 2.6s ease-in-out infinite alternate;
-}
+.d24-orn-left,
 .d24-orn-right{
   top:50%;
-  right:-2px;
-  transform:translateY(-50%) rotate(12deg);
-  font-size:1.4rem;
-  animation:ornSwing 2.6s ease-in-out .6s infinite alternate-reverse;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  font-size:1.15rem;
 }
-@keyframes ornSwing{
-  0%{transform:translateY(-50%) rotate(-10deg)}
-  100%{transform:translateY(-50%) rotate(11deg)}
+.d24-orn-left{left:0}
+.d24-orn-right{right:0}
+.d24-orn-left span,
+.d24-orn-right span{
+  display:inline-block;
+  animation:ornWave 2.4s ease-in-out infinite alternate;
+}
+.d24-orn-left span:nth-child(2),
+.d24-orn-right span:nth-child(2){animation-delay:.35s}
+.d24-orn-left span:nth-child(3),
+.d24-orn-right span:nth-child(3){animation-delay:.7s}
+.d24-orn-left span:nth-child(4),
+.d24-orn-right span:nth-child(4){animation-delay:1.05s}
+.d24-orn-left span:nth-child(5),
+.d24-orn-right span:nth-child(5){animation-delay:1.4s}
+@keyframes ornWave{
+  0%{transform:rotate(-9deg) scale(.95)}
+  100%{transform:rotate(9deg) scale(1.06)}
 }
 
-/* Podgląd powiększonego zdjęcia z rogu dnia 24 — bez podpisu na dole */
+/* Podgląd powiększonego zdjęcia z rogu dnia 24 */
 .d24-zoom-modal{
   position:fixed;
   inset:0;
@@ -344,7 +334,7 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
 }
 
 .card.d24-card p{
-  margin:10px 0 6px;
+  margin:8px 0 6px;
   font-size:1.25rem;
   color:var(--gold2);
 }
@@ -515,7 +505,7 @@ var DEFAULTS={
   21:{text:"Wielkie odliczanie dobrze że już jesteśmy w tym samym kraju",url:"IMG_2429.jpeg",type:"image"},
   22:{text:"Hahahah <33",url:"att.93hR9hl34nUzA6JYDQrt7Xv6GcLPdkKa2oQw-K1qFRk.mp4",type:"video"},
   23:{text:"Słuchałem sobie jazzu i myślałem o tobie",url:"IMG_2427.jpeg",type:"image"},
-  24:{text:"Wesołych Świąt kocham cię <33",url:"IMG_2423.jpeg",type:"image"}
+  24:{text:"Wesołych Świąt Kocham Cię <33",url:"IMG_2423.jpeg",type:"image"}
 };
 var TEASES={
   24:"Nie podglądamy przed Wigilią :pp"
@@ -525,7 +515,7 @@ var GENERIC_TEASES=[
   "Tu się czai tajemnica, nie podglądaj!",
   "Kotek pilnuje, żeby otworzyć w odpowiednim dniu"
 ];
-var data={},openedMap={},gridOrder=[],countdownTimer=null,meowTimer=null,santaTimer=null,d24Timer=null,audioCtx=null,currentDay=null,pendingPreviewDay=null,$=function(i){return document.getElementById(i)};
+var data={},openedMap={},gridOrder=[],countdownTimer=null,meowTimer=null,santaTimer=null,d24AnimCancel=null,audioCtx=null,currentDay=null,pendingPreviewDay=null,$=function(i){return document.getElementById(i)};
 
 function haptic(pattern){
   try{
@@ -790,40 +780,931 @@ function playSantaDay6Scene(){
 }
 
 function clearDay24Scene(){
-  if(d24Timer){clearTimeout(d24Timer);d24Timer=null;}
-  var existing=document.getElementById("day24IntroScene");
+  if(d24AnimCancel){
+    d24AnimCancel();
+    d24AnimCancel=null;
+  }
+  var existing=document.getElementById("d24CanvasOverlay");
   if(existing&&existing.parentNode)existing.parentNode.removeChild(existing);
-  var c=$("card");
-  var v=$("view");
-  if(c)c.classList.remove("d24-reveal","d24-card");
-  if(v)v.classList.remove("d24-view");
+  var skip=document.getElementById("d24SkipBtn");
+  if(skip&&skip.parentNode)skip.parentNode.removeChild(skip);
 }
 
 function playDay24Scene(){
   clearDay24Scene();
-  var c=$("card");
   var v=$("view");
+  var c=$("card");
   if(v)v.classList.add("d24-view");
-  if(c){
-    c.classList.add("d24-card");
-    c.classList.remove("d24-reveal");
-    void c.offsetWidth;
-    c.classList.add("d24-reveal");
+  if(c)c.classList.add("d24-card");
+
+  var overlay=document.createElement("div");
+  overlay.id="d24CanvasOverlay";
+  overlay.className="d24-canvas-overlay";
+  var canvas=document.createElement("canvas");
+  overlay.appendChild(canvas);
+
+  var skipBtn=document.createElement("button");
+  skipBtn.id="d24SkipBtn";
+  skipBtn.type="button";
+  skipBtn.className="d24-skip-btn";
+  skipBtn.textContent="Pomiń ✕";
+
+  document.body.appendChild(overlay);
+  document.body.appendChild(skipBtn);
+
+  var ctx=canvas.getContext("2d");
+  var W=0,H=0,dpr=1;
+  var rafId=null,lastTs=0,elapsed=0,finished=false,hapticTriggered=false;
+  var TOTAL_DURATION=6.5;
+
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,2.5);
+    W=window.innerWidth;
+    H=window.innerHeight;
+    canvas.width=Math.round(W*dpr);
+    canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize();
+  window.addEventListener("resize",resize);
+
+  function clamp01(v){return v<0?0:(v>1?1:v)}
+  function smoothstep(a,b,x){var t=clamp01((x-a)/(b-a));return t*t*(3-2*t)}
+  function quintInOut(t){t=clamp01(t);return t<0.5?16*t*t*t*t*t:1-Math.pow(-2*t+2,5)/2}
+  function easeOutCubic(t){t=clamp01(t);return 1-Math.pow(1-t,3)}
+  function easeInCubic(t){t=clamp01(t);return t*t*t}
+  function lerp(a,b,t){return a+(b-a)*t}
+
+  var outdoorSnow=[],indoorSnow=[],fgSnow=[],bokeh=[],emberSparks=[],needles=[],looseBaubles=[];
+  function seed(i){var s=Math.sin(i*127.1+311.7)*43758.5453;return s-Math.floor(s)}
+
+  for(var i=0;i<75;i++){
+    outdoorSnow.push({x:seed(i*3),y:seed(i*3+1),r:1.3+seed(i*3+2)*2.4,vy:22+seed(i*5)*34,vx:-14-seed(i*7)*18,ph:seed(i*11)*Math.PI*2});
+  }
+  for(var j=0;j<65;j++){
+    indoorSnow.push({x:seed(j*13+2),y:seed(j*13+3),r:1.2+seed(j*13+4)*2.6,vy:18+seed(j*17)*30,vx:-7+seed(j*19)*14,ph:seed(j*23)*Math.PI*2,op:0.35+seed(j*29)*0.5});
+  }
+  for(var k=0;k<18;k++){
+    fgSnow.push({x:seed(k*31+5),y:seed(k*31+6),r:5+seed(k*31+7)*7,vy:38+seed(k*37)*45,vx:-12+seed(k*41)*24,ph:seed(k*43)*Math.PI*2,op:0.16+seed(k*47)*0.22});
+  }
+  for(var b=0;b<26;b++){
+    bokeh.push({x:seed(b*53),y:seed(b*53+1)*0.65,r:10+seed(b*53+2)*24,c:b%3===0?"#fde68a":(b%3===1?"#fb923c":"#f87171"),ph:seed(b*59)*Math.PI*2});
+  }
+  for(var e=0;e<22;e++){
+    emberSparks.push({x:seed(e*61),y:seed(e*67),vy:18+seed(e*71)*28,vx:(seed(e*73)-0.5)*14,r:1+seed(e*79)*1.8,ph:seed(e*83)*6.28});
   }
 
-  var intro=document.createElement("div");
-  intro.id="day24IntroScene";
-  intro.className="day24-intro";
-  intro.setAttribute("aria-hidden","true");
-  intro.innerHTML=
-    '<div class="d24-star-wrap">'+
-      '<div class="d24-star">✦</div>'+
-      '<div class="d24-banner">Wesołych świąt Czesi!!!</div>'+
-    '</div>';
+  function finishNow(immediate){
+    if(finished)return;
+    finished=true;
+    if(rafId)cancelAnimationFrame(rafId);
+    window.removeEventListener("resize",resize);
+    spawnKisses(true);
+    if(immediate){
+      clearDay24Scene();
+    }else{
+      overlay.classList.add("fade-out");
+      if(skipBtn&&skipBtn.parentNode)skipBtn.parentNode.removeChild(skipBtn);
+      setTimeout(clearDay24Scene,720);
+    }
+  }
 
-  document.body.appendChild(intro);
-  haptic([25,50,25,80,40]);
-  d24Timer=setTimeout(clearDay24Scene,3600);
+  skipBtn.onclick=function(ev){
+    ev.stopPropagation();
+    finishNow(true);
+  };
+
+  d24AnimCancel=function(){
+    if(rafId)cancelAnimationFrame(rafId);
+    window.removeEventListener("resize",resize);
+  };
+
+  function spawnFallBurst(tx,ty,treeH){
+    var cols=["#dc2626","#f59e0b","#eab308","#38bdf8","#f43f5e","#10b981"];
+    for(var n=0;n<46;n++){
+      var ang=-Math.PI*0.15-seed(n*91)*Math.PI*0.7;
+      var spd=90+seed(n*97)*250;
+      needles.push({
+        x:tx+(seed(n*101)-0.5)*treeH*0.42,
+        y:ty-treeH*(0.25+seed(n*103)*0.62),
+        vx:Math.cos(ang)*spd+(seed(n*107)-0.5)*90,
+        vy:Math.sin(ang)*spd-40,
+        rot:seed(n*109)*6.28,
+        vr:(seed(n*113)-0.5)*11,
+        len:7+seed(n*127)*7,
+        gold:n%5===0
+      });
+    }
+    for(var m=0;m<7;m++){
+      looseBaubles.push({
+        x:tx+(seed(m*131)-0.5)*treeH*0.36,
+        y:ty-treeH*(0.3+seed(m*137)*0.45),
+        vx:(seed(m*139)-0.5)*210,
+        vy:-80-seed(m*149)*120,
+        r:7+seed(m*151)*4,
+        c:cols[m%cols.length],
+        bounces:0
+      });
+    }
+  }
+
+  var burstDone=false;
+
+  function drawStar3D(cx,cy,radius,spin,glowAlpha){
+    ctx.save();
+    ctx.translate(cx,cy);
+
+    if(glowAlpha>0.01){
+      var halo=ctx.createRadialGradient(0,0,radius*0.1,0,0,radius*2.6);
+      halo.addColorStop(0,"rgba(255,250,210,"+(0.95*glowAlpha)+")");
+      halo.addColorStop(0.35,"rgba(245,196,81,"+(0.52*glowAlpha)+")");
+      halo.addColorStop(1,"rgba(245,196,81,0)");
+      ctx.fillStyle=halo;
+      ctx.beginPath();
+      ctx.arc(0,0,radius*2.6,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    var sx=0.72+0.28*Math.cos(spin);
+    ctx.scale(sx,1);
+    ctx.rotate(Math.sin(spin*0.65)*0.16);
+
+    var pts=[];
+    for(var i=0;i<10;i++){
+      var a=-Math.PI/2+i*(Math.PI/5);
+      var r=(i%2===0)?radius:radius*0.44;
+      pts.push({x:Math.cos(a)*r,y:Math.sin(a)*r});
+    }
+
+    for(var f=0;f<10;f++){
+      var p1=pts[f],p2=pts[(f+1)%10];
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(p1.x,p1.y);
+      ctx.lineTo(p2.x,p2.y);
+      ctx.closePath();
+      var g=ctx.createLinearGradient(0,0,p1.x,p1.y);
+      if(f%2===0){
+        g.addColorStop(0,"#fffbeb");
+        g.addColorStop(0.55,"#fcd34d");
+        g.addColorStop(1,"#d97706");
+      }else{
+        g.addColorStop(0,"#fef08a");
+        g.addColorStop(0.6,"#eab308");
+        g.addColorStop(1,"#92400e");
+      }
+      ctx.fillStyle=g;
+      ctx.fill();
+    }
+
+    ctx.strokeStyle="rgba(255,251,235,0.85)";
+    ctx.lineWidth=Math.max(1.2,radius*0.03);
+    ctx.beginPath();
+    for(var j=0;j<10;j++){
+      if(j===0)ctx.moveTo(pts[j].x,pts[j].y);
+      else ctx.lineTo(pts[j].x,pts[j].y);
+    }
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawFireplace(fx,floorY,scale,t){
+    ctx.save();
+    ctx.translate(fx,floorY);
+    ctx.scale(scale,scale);
+
+    var fireGlow=ctx.createRadialGradient(0,-65,12,0,-75,210);
+    fireGlow.addColorStop(0,"rgba(251,146,60,"+(0.34+0.06*Math.sin(t*9))+")");
+    fireGlow.addColorStop(0.5,"rgba(234,88,12,0.12)");
+    fireGlow.addColorStop(1,"rgba(234,88,12,0)");
+    ctx.fillStyle=fireGlow;
+    ctx.beginPath();
+    ctx.arc(0,-75,210,0,Math.PI*2);
+    ctx.fill();
+
+    // Obudowa kominka
+    var mantleGrad=ctx.createLinearGradient(-85,-165,85,0);
+    mantleGrad.addColorStop(0,"#4a2511");
+    mantleGrad.addColorStop(0.5,"#381a0b");
+    mantleGrad.addColorStop(1,"#261006");
+    ctx.fillStyle=mantleGrad;
+    ctx.beginPath();
+    ctx.roundRect(-80,-155,160,155,6);
+    ctx.fill();
+
+    // Półka kominkowa
+    ctx.fillStyle="#5c2f16";
+    ctx.beginPath();
+    ctx.roundRect(-92,-166,184,15,5);
+    ctx.fill();
+
+    // Palenisko
+    ctx.fillStyle="#120906";
+    ctx.beginPath();
+    ctx.roundRect(-50,-112,100,112,[44,44,0,0]);
+    ctx.fill();
+
+    // Polana i płomienie
+    ctx.fillStyle="#29120a";
+    ctx.beginPath();
+    ctx.roundRect(-34,-18,68,12,5);
+    ctx.fill();
+    ctx.fillStyle="#ea580c";
+    ctx.beginPath();
+    ctx.roundRect(-24,-14,48,5,2);
+    ctx.fill();
+
+    for(var fl=0;fl<5;fl++){
+      var off=(fl-2)*11;
+      var fh=34+(fl%2)*14+Math.sin(t*11+fl*1.7)*7;
+      var fw=14-(Math.abs(fl-2))*2;
+      var fGrad=ctx.createLinearGradient(off,-14,off,-14-fh);
+      fGrad.addColorStop(0,"#fef08a");
+      fGrad.addColorStop(0.45,"#fb923c");
+      fGrad.addColorStop(1,"rgba(220,38,38,0)");
+      ctx.fillStyle=fGrad;
+      ctx.beginPath();
+      ctx.moveTo(off-fw,-14);
+      ctx.quadraticCurveTo(off-fw*0.6+Math.sin(t*8+fl)*4,-14-fh*0.6,off+Math.sin(t*10+fl)*5,-14-fh);
+      ctx.quadraticCurveTo(off+fw*0.6+Math.sin(t*8+fl)*4,-14-fh*0.6,off+fw,-14);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Girlanda na gzymsie i skarpeta
+    ctx.strokeStyle="#154730";
+    ctx.lineWidth=10;
+    ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(-82,-154);
+    ctx.quadraticCurveTo(-40,-142,0,-152);
+    ctx.quadraticCurveTo(40,-142,82,-154);
+    ctx.stroke();
+
+    // Świece na kominku
+    [[-56,-188],[-42,-182],[52,-186]].forEach(function(cp,idx){
+      ctx.fillStyle="#fef3c7";
+      ctx.fillRect(cp[0]-4,cp[1],8,-166-cp[1]);
+      ctx.fillStyle="#fde047";
+      ctx.beginPath();
+      ctx.ellipse(cp[0],cp[1]-5+Math.sin(t*12+idx)*1.2,2.5,4.5,0,0,Math.PI*2);
+      ctx.fill();
+    });
+
+    // Świąteczna skarpeta
+    ctx.save();
+    ctx.translate(64,-150);
+    ctx.rotate(Math.sin(t*2.2)*0.05);
+    ctx.fillStyle="#dc2626";
+    ctx.beginPath();
+    ctx.roundRect(-8,0,16,32,4);
+    ctx.roundRect(-16,22,24,14,7);
+    ctx.fill();
+    ctx.fillStyle="#f8fafc";
+    ctx.beginPath();
+    ctx.roundRect(-10,-3,20,8,3);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  function drawRoom(t,dt){
+    var bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,"#071811");
+    bg.addColorStop(0.55,"#0d291d");
+    bg.addColorStop(1,"#091b13");
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,W,H);
+
+    // Oszronione okna z zimową nocą
+    var winW=Math.min(148,W*0.32);
+    var winH=Math.min(210,H*0.29);
+    var winY=H*0.13;
+    var winXs=[W*0.26-winW*0.5,W*0.74-winW*0.5];
+
+    for(var wi=0;wi<winXs.length;wi++){
+      var wx=winXs[wi];
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(wx,winY,winW,winH,10);
+      ctx.clip();
+
+      var sky=ctx.createLinearGradient(wx,winY,wx,winY+winH);
+      sky.addColorStop(0,"#061326");
+      sky.addColorStop(0.65,"#0f294a");
+      sky.addColorStop(1,"#1e3a5f");
+      ctx.fillStyle=sky;
+      ctx.fillRect(wx,winY,winW,winH);
+
+      if(wi===1){
+        ctx.fillStyle="#fef9c3";
+        ctx.beginPath();
+        ctx.arc(wx+winW*0.72,winY+winH*0.24,14,0,Math.PI*2);
+        ctx.fill();
+        ctx.fillStyle="#08182e";
+        ctx.beginPath();
+        ctx.arc(wx+winW*0.77,winY+winH*0.21,12,0,Math.PI*2);
+        ctx.fill();
+      }
+
+      // Śnieg za oknem
+      ctx.fillStyle="rgba(241,245,249,0.88)";
+      for(var si=0;si<outdoorSnow.length;si++){
+        var s=outdoorSnow[si];
+        var sx=wx+((s.x*winW+t*s.vx+Math.sin(t*1.5+s.ph)*6)%winW+winW)%winW;
+        var sy=winY+((s.y*winH+t*s.vy)%winH);
+        ctx.beginPath();
+        ctx.arc(sx,sy,s.r*0.75,0,Math.PI*2);
+        ctx.fill();
+      }
+
+      // Zaspa śniegu na dole szyby
+      ctx.fillStyle="#e2e8f0";
+      ctx.beginPath();
+      ctx.moveTo(wx,winY+winH);
+      ctx.quadraticCurveTo(wx+winW*0.5,winY+winH-16,wx+winW,winY+winH);
+      ctx.fill();
+
+      // Szprosy okienne
+      ctx.strokeStyle="#271409";
+      ctx.lineWidth=4;
+      ctx.strokeRect(wx,winY,winW,winH);
+      ctx.beginPath();
+      ctx.moveTo(wx+winW*0.5,winY);
+      ctx.lineTo(wx+winW*0.5,winY+winH);
+      ctx.moveTo(wx,winY+winH*0.5);
+      ctx.lineTo(wx+winW,winY+winH*0.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Ciepłe bokeh lampek w tle
+    for(var bi=0;bi<bokeh.length;bi++){
+      var bk=bokeh[bi];
+      var pulse=0.14+0.12*Math.sin(t*2.4+bk.ph);
+      ctx.fillStyle=bk.c;
+      ctx.globalAlpha=pulse;
+      ctx.beginPath();
+      ctx.arc(bk.x*W,bk.y*H,bk.r,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+
+    // Girlanda lampek na górze ekranu
+    ctx.strokeStyle="rgba(22,60,42,0.95)";
+    ctx.lineWidth=4;
+    ctx.beginPath();
+    ctx.moveTo(-10,18);
+    ctx.quadraticCurveTo(W*0.25,46,W*0.5,24);
+    ctx.quadraticCurveTo(W*0.75,46,W+10,18);
+    ctx.stroke();
+
+    var bulbCols=["#fde047","#f43f5e","#34d399","#60a5fa","#fb923c"];
+    for(var li=0;li<15;li++){
+      var u=(li+0.5)/15;
+      var lx=u*W;
+      var ly=u<0.5?(18+4*u*(1-u)*56):(18+4*(u-0.5)*(1-(u-0.5))*56);
+      var col=bulbCols[li%bulbCols.length];
+      var glow=0.55+0.45*Math.sin(t*4.5+li*0.9);
+      ctx.fillStyle=col;
+      ctx.globalAlpha=glow;
+      ctx.beginPath();
+      ctx.arc(lx,ly+6,4.5,0,Math.PI*2);
+      ctx.fill();
+      ctx.globalAlpha=glow*0.28;
+      ctx.beginPath();
+      ctx.arc(lx,ly+6,13,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha=1;
+
+    // Drewniana podłoga
+    var floorY=H*0.77;
+    var floorGrad=ctx.createLinearGradient(0,floorY,0,H);
+    floorGrad.addColorStop(0,"#2a150b");
+    floorGrad.addColorStop(0.45,"#1e0e07");
+    floorGrad.addColorStop(1,"#110704");
+    ctx.fillStyle=floorGrad;
+    ctx.fillRect(0,floorY,W,H-floorY);
+
+    ctx.strokeStyle="rgba(240,217,148,0.16)";
+    ctx.lineWidth=1.5;
+    ctx.beginPath();
+    ctx.moveTo(0,floorY);
+    ctx.lineTo(W,floorY);
+    ctx.stroke();
+
+    // Kominek po lewej stronie
+    var fpScale=Math.min(1,Math.max(0.62,W/430));
+    drawFireplace(Math.max(66,W*0.16),floorY,fpScale,t);
+
+    // Iskierki znad kominka
+    for(var ei=0;ei<emberSparks.length;ei++){
+      var em=emberSparks[ei];
+      var ex=Math.max(66,W*0.16)+(em.x-0.5)*70+Math.sin(t*3+em.ph)*8;
+      var ey=floorY-30-((em.y*130+t*em.vy)%140);
+      ctx.fillStyle="rgba(253,186,116,"+(0.45+0.4*Math.sin(t*7+em.ph))+")";
+      ctx.beginPath();
+      ctx.arc(ex,ey,em.r,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    // Dywanik świąteczny pod choinką
+    var treeX=W*0.56;
+    ctx.save();
+    ctx.translate(treeX,floorY+10);
+    ctx.scale(1,0.28);
+    var rugGrad=ctx.createRadialGradient(0,0,10,0,0,Math.min(150,W*0.34));
+    rugGrad.addColorStop(0,"#991b1b");
+    rugGrad.addColorStop(0.78,"#7f1d1d");
+    rugGrad.addColorStop(0.84,"#d9b45f");
+    rugGrad.addColorStop(1,"rgba(127,29,29,0)");
+    ctx.fillStyle=rugGrad;
+    ctx.beginPath();
+    ctx.arc(0,0,Math.min(150,W*0.34),0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+
+    // Prezenty pod choinką
+    var gifts=[
+      {dx:-76,dy:6,w:38,h:30,c:"#dc2626",r:"#f0d994"},
+      {dx:-44,dy:12,w:30,h:24,c:"#15803d",r:"#fef08a"},
+      {dx:48,dy:8,w:42,h:32,c:"#b91c1c",r:"#f8fafc"},
+      {dx:76,dy:14,w:28,h:22,c:"#1d4ed8",r:"#f0d994"}
+    ];
+    for(var gi=0;gi<gifts.length;gi++){
+      var gf=gifts[gi];
+      var gx=treeX+gf.dx;
+      var gy=floorY+gf.dy-gf.h;
+      ctx.fillStyle=gf.c;
+      ctx.beginPath();
+      ctx.roundRect(gx,gy,gf.w,gf.h,4);
+      ctx.fill();
+      ctx.fillStyle=gf.r;
+      ctx.fillRect(gx+gf.w*0.5-3,gy,6,gf.h);
+      ctx.fillRect(gx,gy+gf.h*0.45-2.5,gf.w,5);
+    }
+
+    return {floorY:floorY,treeX:treeX};
+  }
+
+  function drawSpruceTree(tx,ty,treeH,tiltAngle,forwardScale,wobble,t,starAttached){
+    ctx.save();
+    ctx.translate(tx,ty);
+    ctx.rotate(tiltAngle);
+    ctx.scale(1+forwardScale*0.35,1+forwardScale*0.22);
+
+    // Pień
+    ctx.fillStyle="#3b1d0e";
+    ctx.fillRect(-13,-26,26,28);
+
+    var tiers=6;
+    var bCols=["#dc2626","#f59e0b","#eab308","#38bdf8","#f43f5e"];
+
+    for(var tier=0;tier<tiers;tier++){
+      var frac=tier/(tiers-1);
+      var baseY=-treeH*(0.14+frac*0.72);
+      var tierW=treeH*(0.42-frac*0.27);
+      var tierH=treeH*0.23;
+      var sway=Math.sin(wobble+tier*0.65)*3.5;
+
+      var grad=ctx.createLinearGradient(0,baseY-tierH,0,baseY+10);
+      grad.addColorStop(0,"#1f6142");
+      grad.addColorStop(0.55,"#13442d");
+      grad.addColorStop(1,"#092618");
+
+      ctx.fillStyle=grad;
+      ctx.beginPath();
+      ctx.moveTo(sway,baseY-tierH);
+      ctx.quadraticCurveTo(-tierW*0.55,baseY-tierH*0.35,-tierW+sway*0.5,baseY+6);
+      ctx.quadraticCurveTo(0,baseY-6,tierW+sway*0.5,baseY+6);
+      ctx.quadraticCurveTo(tierW*0.55,baseY-tierH*0.35,sway,baseY-tierH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Igiełki na krawędziach
+      ctx.strokeStyle="rgba(74,222,128,0.22)";
+      ctx.lineWidth=1.2;
+      for(var nl=-5;nl<=5;nl++){
+        var nx=(nl/5)*tierW*0.86+sway*0.5;
+        ctx.beginPath();
+        ctx.moveTo(nx,baseY+2);
+        ctx.lineTo(nx+(nl<0?-5:5),baseY+9);
+        ctx.stroke();
+      }
+
+      // Złota girlanda
+      ctx.strokeStyle="rgba(240,217,148,0.65)";
+      ctx.lineWidth=2.2;
+      ctx.beginPath();
+      ctx.moveTo(-tierW*0.72+sway*0.4,baseY-tierH*0.18);
+      ctx.quadraticCurveTo(sway*0.4,baseY+2,tierW*0.72+sway*0.4,baseY-tierH*0.18);
+      ctx.stroke();
+
+      // Bombki i lampki na gałęziach
+      for(var bi=-2;bi<=2;bi++){
+        var bx=(bi/2.3)*tierW*0.74+sway*0.4;
+        var by=baseY-tierH*0.24+Math.abs(bi)*3;
+        var bc=bCols[(tier*3+bi+5)%bCols.length];
+
+        ctx.fillStyle=bc;
+        ctx.beginPath();
+        ctx.arc(bx,by,5.4,0,Math.PI*2);
+        ctx.fill();
+
+        ctx.fillStyle="rgba(255,255,255,0.68)";
+        ctx.beginPath();
+        ctx.arc(bx-1.7,by-1.8,1.7,0,Math.PI*2);
+        ctx.fill();
+
+        var lAlpha=0.5+0.5*Math.sin(t*6+tier+bi*1.3);
+        ctx.fillStyle="rgba(254,240,138,"+lAlpha+")";
+        ctx.beginPath();
+        ctx.arc(bx+7,by-5,2.4,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+
+    var tipX=Math.sin(wobble+3.2)*3.5;
+    var tipY=-treeH*0.97;
+    if(starAttached){
+      drawStar3D(tipX,tipY,22,t*1.6,0.85);
+    }
+
+    ctx.restore();
+    return {tipX:tipX,tipY:tipY};
+  }
+
+  function drawBlackWhiteKitten(kx,ky,scale,pose){
+    ctx.save();
+    ctx.translate(kx,ky);
+    ctx.scale(scale,scale);
+
+    // Miękki cień na podłodze
+    if(pose.shadowAlpha>0.02){
+      ctx.fillStyle="rgba(0,0,0,"+(0.42*pose.shadowAlpha)+")";
+      ctx.beginPath();
+      ctx.ellipse(0,2,28,7,0,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    ctx.rotate(pose.bodyTilt);
+
+    // Czarny ogonek z białą końcówką
+    ctx.save();
+    ctx.translate(22,-18);
+    ctx.rotate(pose.tailAngle);
+    ctx.strokeStyle="#111317";
+    ctx.lineWidth=7.5;
+    ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.quadraticCurveTo(16,-14,24,-30);
+    ctx.stroke();
+
+    ctx.strokeStyle="#f8fafc";
+    ctx.lineWidth=6.5;
+    ctx.beginPath();
+    ctx.moveTo(21,-24);
+    ctx.lineTo(25,-32);
+    ctx.stroke();
+    ctx.restore();
+
+    // Tylne łapki (z charakterystyczną czarną łatą na udzie)
+    var backOff=pose.stride*7;
+    ctx.fillStyle="#111317";
+    ctx.beginPath();
+    ctx.ellipse(15+backOff,-14,8.5,11,-0.25,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle="#f8fafc";
+    ctx.beginPath();
+    ctx.roundRect(10+backOff,-12,9,13+pose.legStretch,4);
+    ctx.fill();
+
+    // Biały tułów z czarną łatą na grzbiecie
+    ctx.fillStyle="#f8fafc";
+    ctx.beginPath();
+    ctx.ellipse(0,-20,25,15,0.06,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle="#111317";
+    ctx.beginPath();
+    ctx.ellipse(4,-26,14,8,0.12,0,Math.PI*2);
+    ctx.fill();
+
+    // Przednie łapki
+    var frontOff=-pose.stride*7;
+    ctx.fillStyle="#f8fafc";
+    ctx.beginPath();
+    ctx.roundRect(-18+frontOff,-14-pose.frontReach*0.4,8,14+pose.frontReach,4);
+    ctx.fill();
+
+    if(pose.showPaws){
+      ctx.fillStyle="#fbcfe8";
+      ctx.beginPath();
+      ctx.arc(-15+frontOff,-16-pose.frontReach,2.2,0,Math.PI*2);
+      ctx.arc(-11+frontOff,-15-pose.frontReach,1.8,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    // Głowa kociaka (biała z czarną czapeczką, uszami i łatką na nosku jak na zdjęciu)
+    ctx.save();
+    ctx.translate(-22,-31);
+    ctx.rotate(pose.headTilt);
+
+    // Uszy
+    ctx.fillStyle="#111317";
+    ctx.beginPath();
+    ctx.moveTo(-11,-8);
+    ctx.lineTo(-15,-23);
+    ctx.lineTo(-2,-13);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(2,-12);
+    ctx.lineTo(11,-24);
+    ctx.lineTo(13,-8);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle="#f9a8d4";
+    ctx.beginPath();
+    ctx.moveTo(-10,-10);
+    ctx.lineTo(-13,-19);
+    ctx.lineTo(-4,-12);
+    ctx.closePath();
+    ctx.fill();
+
+    // Biała główka
+    ctx.fillStyle="#f8fafc";
+    ctx.beginPath();
+    ctx.ellipse(0,0,15.5,14,0,0,Math.PI*2);
+    ctx.fill();
+
+    // Czarna czapeczka na górze głowy
+    ctx.fillStyle="#111317";
+    ctx.beginPath();
+    ctx.arc(0,-2,15.2,Math.PI*1.05,Math.PI*1.98);
+    ctx.quadraticCurveTo(4,-7,-1,-4);
+    ctx.quadraticCurveTo(-7,-8,-14.8,-1);
+    ctx.fill();
+
+    // Charakterystyczna czarna łatka na grzbiecie noska
+    ctx.fillStyle="#111317";
+    ctx.beginPath();
+    ctx.ellipse(-4.5,1.5,3.2,5.6,-0.15,0,Math.PI*2);
+    ctx.fill();
+
+    // Oczy
+    ctx.fillStyle="#84a98c";
+    ctx.beginPath();
+    ctx.ellipse(-8.5,-1,2.6,3,0,0,Math.PI*2);
+    ctx.ellipse(1.5,-1,2.6,3,0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle="#090d16";
+    ctx.beginPath();
+    ctx.ellipse(-8.5,-1,1.3,2.2,0,0,Math.PI*2);
+    ctx.ellipse(1.5,-1,1.3,2.2,0,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.fillStyle="#ffffff";
+    ctx.beginPath();
+    ctx.arc(-9.2,-2,0.85,0,Math.PI*2);
+    ctx.arc(0.8,-2,0.85,0,Math.PI*2);
+    ctx.fill();
+
+    // Różowy nosek i wąsiki
+    ctx.fillStyle="#f472b6";
+    ctx.beginPath();
+    ctx.arc(-5,5.2,1.8,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.strokeStyle="rgba(255,255,255,0.75)";
+    ctx.lineWidth=1;
+    ctx.beginPath();
+    ctx.moveTo(-10,4.5);ctx.lineTo(-21,3);
+    ctx.moveTo(-10,6.5);ctx.lineTo(-20,7.5);
+    ctx.moveTo(1,4.5);ctx.lineTo(12,3);
+    ctx.moveTo(1,6.5);ctx.lineTo(11,7.5);
+    ctx.stroke();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function frame(ts){
+    if(finished)return;
+    if(!lastTs)lastTs=ts;
+    var dt=Math.min(0.05,(ts-lastTs)/1000);
+    lastTs=ts;
+    elapsed+=dt;
+
+    var scene=drawRoom(elapsed,dt);
+    var floorY=scene.floorY;
+    var treeX=scene.treeX;
+    var treeH=Math.min(310,H*0.44);
+
+    // Ciągła fizyka ruchu kociaka bez zatrzymań (0.0 -> 6.5s)
+    var startX=W+75;
+    var jumpStartX=treeX+Math.min(130,W*0.26);
+    var hitX=treeX+14;
+    var hitY=floorY-treeH*0.56;
+    var landX=treeX+Math.min(148,W*0.30);
+
+    var kx=startX,ky=floorY,bodyTilt=0,headTilt=0,stride=0,legStretch=0,frontReach=0,tailAngle=0,shadowAlpha=1,showPaws=false;
+
+    if(elapsed<1.65){
+      var u=easeOutCubic(elapsed/1.65);
+      kx=lerp(startX,jumpStartX,u);
+      var runCycle=elapsed*13.5;
+      ky=floorY-Math.abs(Math.sin(runCycle))*9;
+      stride=Math.sin(runCycle);
+      bodyTilt=Math.sin(runCycle)*0.07;
+      headTilt=-0.06+Math.sin(runCycle)*0.05;
+      tailAngle=Math.sin(elapsed*7)*0.28;
+    }else if(elapsed<1.95){
+      // Płynne przejście w niskie ugięcie przed wybiciem (bez pauzy)
+      var c=smoothstep(1.65,1.95,elapsed);
+      kx=lerp(jumpStartX,jumpStartX-12,c);
+      ky=floorY+c*6;
+      legStretch=-c*5;
+      bodyTilt=-0.14*c;
+      headTilt=-0.22*c;
+      tailAngle=Math.sin(elapsed*14)*0.35;
+    }else if(elapsed<2.55){
+      // Wysoki łukowaty skok na choinkę
+      var j=(elapsed-1.95)/0.60;
+      var je=easeOutCubic(j);
+      kx=lerp(jumpStartX-12,hitX,je);
+      var arc=4*j*(1-j);
+      ky=lerp(floorY,hitY,je)-arc*52;
+      bodyTilt=lerp(-0.55,0.28,j);
+      headTilt=-0.18;
+      legStretch=10;
+      frontReach=12;
+      showPaws=true;
+      shadowAlpha=1-0.75*arc;
+      tailAngle=-0.45+j*0.5;
+    }else if(elapsed<3.25){
+      // Zeskoczenie w prawo z powrotem na dywanik
+      var d=(elapsed-2.55)/0.70;
+      var de=easeInCubic(d);
+      kx=lerp(hitX,landX,d);
+      ky=lerp(hitY,floorY,de)-Math.sin(d*Math.PI)*24;
+      bodyTilt=lerp(0.32,0,d);
+      headTilt=lerp(0.12,-0.12,d);
+      legStretch=(1-d)*7;
+      shadowAlpha=0.35+0.65*d;
+      tailAngle=Math.sin(elapsed*9)*0.32;
+    }else{
+      // Radosne oglądanie efektu z machającym ogonkiem
+      kx=landX;
+      ky=floorY;
+      headTilt=-0.18+Math.sin(elapsed*3.2)*0.07;
+      tailAngle=Math.sin(elapsed*6.2)*0.42;
+    }
+
+    // Reakcja choinki (wywrócenie przodem do ekranu po uderzeniu w t=2.55s)
+    var impactT=smoothstep(2.50,3.85,elapsed);
+    var tiltAngle=Math.sin(impactT*Math.PI)*0.09-impactT*0.04;
+    var forwardScale=quintInOut(impactT)*1.45;
+    var wobble=(elapsed>=2.50)?(elapsed-2.50)*15:elapsed*1.6;
+    var starAttached=elapsed<2.75;
+
+    if(elapsed>=2.55&&!burstDone){
+      burstDone=true;
+      spawnFallBurst(treeX,floorY,treeH);
+      if(!hapticTriggered){
+        hapticTriggered=true;
+        haptic([24,45,35]);
+      }
+    }
+
+    drawSpruceTree(treeX,floorY,treeH,tiltAngle,forwardScale,wobble,elapsed,starAttached);
+
+    // Igiełki świerkowe i potrącone bombki
+    for(var ni=0;ni<needles.length;ni++){
+      var nd=needles[ni];
+      nd.vy+=340*dt;
+      nd.x+=nd.vx*dt;
+      nd.y+=nd.vy*dt;
+      nd.rot+=nd.vr*dt;
+      if(nd.y>floorY+8){nd.y=floorY+8;nd.vx*=0.6;nd.vy=0;nd.vr=0;}
+      ctx.save();
+      ctx.translate(nd.x,nd.y);
+      ctx.rotate(nd.rot);
+      ctx.strokeStyle=nd.gold?"#f0d994":"#15803d";
+      ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(-nd.len*0.5,0);
+      ctx.lineTo(nd.len*0.5,0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for(var lbi=0;lbi<looseBaubles.length;lbi++){
+      var lb=looseBaubles[lbi];
+      lb.vy+=460*dt;
+      lb.x+=lb.vx*dt;
+      lb.y+=lb.vy*dt;
+      if(lb.y>floorY-lb.r+6){
+        lb.y=floorY-lb.r+6;
+        if(lb.bounces<2){
+          lb.vy=-lb.vy*0.42;
+          lb.vx*=0.72;
+          lb.bounces++;
+        }else{
+          lb.vy=0;
+          lb.vx*=0.94;
+        }
+      }
+      ctx.fillStyle=lb.c;
+      ctx.beginPath();
+      ctx.arc(lb.x,lb.y,lb.r,0,Math.PI*2);
+      ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,0.65)";
+      ctx.beginPath();
+      ctx.arc(lb.x-lb.r*0.3,lb.y-lb.r*0.3,lb.r*0.28,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    var catScale=Math.min(1.08,Math.max(0.82,W/390));
+    drawBlackWhiteKitten(kx,ky,catScale,{
+      bodyTilt:bodyTilt,
+      headTilt:headTilt,
+      stride:stride,
+      legStretch:legStretch,
+      frontReach:frontReach,
+      tailAngle:tailAngle,
+      shadowAlpha:shadowAlpha,
+      showPaws:showPaws
+    });
+
+    // Padający śnieg w pokoju
+    for(var is=0;is<indoorSnow.length;is++){
+      var sn=indoorSnow[is];
+      var sx=((sn.x*W+elapsed*sn.vx+Math.sin(elapsed*1.4+sn.ph)*12)%W+W)%W;
+      var sy=(sn.y*H+elapsed*sn.vy)%H;
+      ctx.fillStyle="rgba(255,255,255,"+sn.op+")";
+      ctx.beginPath();
+      ctx.arc(sx,sy,sn.r,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    // Miękkie płatki śniegu na pierwszym planie
+    for(var fs=0;fs<fgSnow.length;fs++){
+      var fsn=fgSnow[fs];
+      var fx=((fsn.x*W+elapsed*fsn.vx+Math.sin(elapsed*1.1+fsn.ph)*20)%W+W)%W;
+      var fy=(fsn.y*H+elapsed*fsn.vy)%H;
+      var fgGrad=ctx.createRadialGradient(fx,fy,0,fx,fy,fsn.r);
+      fgGrad.addColorStop(0,"rgba(255,255,255,"+fsn.op+")");
+      fgGrad.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.fillStyle=fgGrad;
+      ctx.beginPath();
+      ctx.arc(fx,fy,fsn.r,0,Math.PI*2);
+      ctx.fill();
+    }
+
+    // Gwiazda 3D lecąca z wierzchołka choinki prosto na ekran (t=2.75 -> 6.5s)
+    if(elapsed>=2.75){
+      var st=clamp01((elapsed-2.75)/3.75);
+      var ste=quintInOut(st);
+      var startStarX=treeX;
+      var startStarY=floorY-treeH*0.97;
+      var targetStarX=W*0.5;
+      var targetStarY=H*0.44;
+      var arcX=Math.sin(st*Math.PI)*34;
+      var arcY=-Math.sin(st*Math.PI)*48;
+
+      var sx=lerp(startStarX,targetStarX,ste)+arcX;
+      var sy=lerp(startStarY,targetStarY,ste)+arcY;
+      var maxDim=Math.max(W,H);
+      var starRadius=lerp(22,maxDim*1.25,Math.pow(st,2.35));
+      var spin=elapsed*2.4+ste*7.5;
+      var glowAlpha=clamp01(0.85+st*0.4);
+
+      if(st>0.55){
+        var flash=smoothstep(0.55,1.0,st);
+        ctx.fillStyle="rgba(255,248,220,"+(flash*0.82)+")";
+        ctx.fillRect(0,0,W,H);
+      }
+
+      drawStar3D(sx,sy,starRadius,spin,glowAlpha);
+    }
+
+    if(elapsed>=TOTAL_DURATION){
+      finishNow(false);
+      return;
+    }
+
+    rafId=requestAnimationFrame(frame);
+  }
+
+  rafId=requestAnimationFrame(frame);
 }
 
 function openCornerZoom(url){
@@ -1008,12 +1889,12 @@ function buildDay24Collage(mainUrl){
   var ornLeft=document.createElement("div");
   ornLeft.className="d24-orn d24-orn-left";
   ornLeft.setAttribute("aria-hidden","true");
-  ornLeft.textContent="🔴";
+  ornLeft.innerHTML='<span>✨</span><span>🎄</span><span>🔔</span><span>🎁</span><span>⭐</span>';
 
   var ornRight=document.createElement("div");
   ornRight.className="d24-orn d24-orn-right";
   ornRight.setAttribute("aria-hidden","true");
-  ornRight.textContent="🟡";
+  ornRight.innerHTML='<span>⭐</span><span>🎁</span><span>🔔</span><span>🎄</span><span>✨</span>';
 
   var ornBottom=document.createElement("div");
   ornBottom.className="d24-orn d24-orn-bottom";
@@ -1102,12 +1983,17 @@ function closeDayView(){
   pauseActiveVideo();
   resetCardDrag();
   currentDay=null;
-  $("view").classList.remove("open");
+  var v=$("view");
+  var c=$("card");
+  if(v)v.classList.remove("open","d24-view");
+  if(c)c.classList.remove("d24-card");
 }
 
 function openDay(n,bypassLock){
-  var d=get(n),c=$("card"),t=today(),isUnlocked=(n<=t)||Boolean(bypassLock);
+  var d=get(n),c=$("card"),v=$("view"),t=today(),isUnlocked=(n<=t)||Boolean(bypassLock);
   c.innerHTML="";
+  c.classList.remove("d24-card");
+  v.classList.remove("d24-view");
   clearCountdown();
   clearSantaScene();
   clearDay24Scene();
@@ -1165,7 +2051,7 @@ function openDay(n,bypassLock){
    refreshCd();
    countdownTimer=setInterval(refreshCd,1000);
    box.appendChild(txt);box.appendChild(cd);box.appendChild(tease);c.appendChild(box);
-   $("view").classList.add("open");$("view").scrollTop=0;
+   v.classList.add("open");v.scrollTop=0;
    return;
   }
 
@@ -1175,10 +2061,12 @@ function openDay(n,bypassLock){
   }
 
   if(n===24){
+   v.classList.add("d24-view");
+   c.classList.add("d24-card");
    var collage=buildDay24Collage(d.url);
    c.appendChild(collage);
    var p24=document.createElement("p");
-   p24.textContent="Wesołych Świąt kocham cię <33";
+   p24.textContent="Wesołych Świąt Kocham Cię <33";
    c.appendChild(p24);
   }else{
    var m=mediaEl(d.url,d.type);if(m)c.appendChild(m);
@@ -1213,10 +2101,14 @@ function openDay(n,bypassLock){
   nav.appendChild(nextBtn);
   c.appendChild(nav);
 
-  spawnKisses(n===24);
-  if(n===6)playSantaDay6Scene();
-  if(n===24)playDay24Scene();
-  $("view").classList.add("open");$("view").scrollTop=0;
+  v.classList.add("open");v.scrollTop=0;
+
+  if(n===24){
+    playDay24Scene();
+  }else{
+    spawnKisses(false);
+    if(n===6)playSantaDay6Scene();
+  }
 }
 
 (function initCardSwipe(){
@@ -1227,6 +2119,7 @@ function openDay(n,bypassLock){
 
   viewEl.addEventListener("touchstart",function(e){
     if(!viewEl.classList.contains("open")||!currentDay)return;
+    if(document.getElementById("d24CanvasOverlay"))return;
     if(e.target&&e.target.closest("video,input,textarea,button,.d24-collage-wrap,.d24-zoom-modal"))return;
     if(!e.touches||e.touches.length!==1)return;
     startX=e.touches[0].clientX;
