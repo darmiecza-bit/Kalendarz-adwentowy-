@@ -44,7 +44,7 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   100%{opacity:0;transform:translateY(-14px) scale(.98)}
 }
 
-/* Scena dnia 6 (~5.2s): skradanie -> zauważony i ucieczka -> zostawiony prezent -> ruch kamery z góry na wideo */
+/* Scena dnia 6 (~5.2s) */
 .santa-scene{
   position:fixed;
   inset:0;
@@ -165,6 +165,8 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   flex-direction:column;
   align-items:center;
   gap:10px;
+  padding:0 20px;
+  text-align:center;
   animation:d24StarEntrance 2.55s cubic-bezier(.22,.84,.36,1) forwards;
 }
 @keyframes d24StarEntrance{
@@ -185,9 +187,9 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   100%{transform:rotate(8deg) scale(1.08)}
 }
 .d24-banner{
-  font-size:1.35rem;
+  font-size:1.55rem;
   color:var(--gold2);
-  letter-spacing:.05em;
+  letter-spacing:.04em;
   text-shadow:0 4px 18px rgba(0,0,0,.75);
 }
 .card.d24-reveal{
@@ -198,69 +200,72 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* Układ kolażu 24 grudnia: 1 główne na środku + 4 w rogach + ozdoby świąteczne */
+/* Układ kolażu 24 grudnia: większy, 1 główne na środku + 4 w pełnych ramkach w rogach */
 .d24-collage-wrap{
   position:relative;
   width:100%;
-  max-width:390px;
-  margin:22px auto 6px;
-  padding:22px 24px;
+  max-width:460px;
+  margin:22px auto 12px;
+  padding:20px 18px;
 }
 .d24-main-box{
   position:relative;
-  width:72%;
-  aspect-ratio:4/5;
-  max-height:36vh;
+  width:84%;
+  aspect-ratio:3/4;
+  max-height:50vh;
   margin:0 auto;
-  border-radius:16px;
+  border-radius:18px;
   border:2px solid var(--gold);
-  box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 22px rgba(217,180,95,.22);
+  box-shadow:0 14px 32px rgba(0,0,0,.55),0 0 26px rgba(217,180,95,.25);
   overflow:hidden;
   background:#0d241a;
 }
-.d24-main-box img{
+.card .d24-main-box img{
   width:100%;
   height:100%;
+  max-width:none;
   max-height:none;
   object-fit:cover;
   margin:0;
-  border:none;
+  border:0;
   border-radius:0;
+  display:block;
 }
 .d24-corner{
   position:absolute;
-  width:72px;
-  height:72px;
+  width:88px;
+  height:88px;
   padding:0;
-  border-radius:13px;
+  border-radius:15px;
   border:2px solid var(--gold2);
   background:#122d21;
-  box-shadow:0 8px 18px rgba(0,0,0,.55),0 0 12px rgba(240,217,148,.28);
+  box-shadow:0 10px 22px rgba(0,0,0,.6),0 0 14px rgba(240,217,148,.32);
   overflow:hidden;
   cursor:pointer;
   z-index:4;
   transition:transform .16s ease,box-shadow .16s ease;
 }
-.d24-corner:hover{transform:scale(1.06);box-shadow:0 10px 22px rgba(0,0,0,.65),0 0 16px rgba(240,217,148,.5)}
+.d24-corner:hover{box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 18px rgba(240,217,148,.55)}
 .d24-corner:active{transform:scale(.95)}
-.d24-corner img{
+.card .d24-corner img{
   width:100%;
   height:100%;
+  max-width:none;
   max-height:none;
   object-fit:cover;
   margin:0;
-  border:none;
+  border:0;
   border-radius:0;
   display:block;
 }
-.d24-c-tl{top:2px;left:4px;transform:rotate(-5deg)}
-.d24-c-tr{top:2px;right:4px;transform:rotate(5deg)}
-.d24-c-bl{bottom:2px;left:4px;transform:rotate(4deg)}
-.d24-c-br{bottom:2px;right:4px;transform:rotate(-4deg)}
-.d24-c-tl:hover{transform:rotate(-2deg) scale(1.07)}
-.d24-c-tr:hover{transform:rotate(2deg) scale(1.07)}
-.d24-c-bl:hover{transform:rotate(1deg) scale(1.07)}
-.d24-c-br:hover{transform:rotate(-1deg) scale(1.07)}
+.d24-c-tl{top:2px;left:2px;transform:rotate(-5deg)}
+.d24-c-tr{top:2px;right:2px;transform:rotate(5deg)}
+.d24-c-bl{bottom:2px;left:2px;transform:rotate(4deg)}
+.d24-c-br{bottom:2px;right:2px;transform:rotate(-4deg)}
+.d24-c-tl:hover{transform:rotate(-2deg) scale(1.06)}
+.d24-c-tr:hover{transform:rotate(2deg) scale(1.06)}
+.d24-c-bl:hover{transform:rotate(1deg) scale(1.06)}
+.d24-c-br:hover{transform:rotate(-1deg) scale(1.06)}
 
 .d24-orn{
   position:absolute;
@@ -279,26 +284,26 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   gap:6px;
 }
 .d24-orn-bottom{
-  bottom:-14px;
+  bottom:-15px;
   left:50%;
   transform:translateX(-50%);
-  font-size:1.45rem;
+  font-size:1.5rem;
   display:flex;
   align-items:center;
   gap:8px;
 }
 .d24-orn-left{
   top:50%;
-  left:-6px;
+  left:-4px;
   transform:translateY(-50%) rotate(-12deg);
-  font-size:1.35rem;
+  font-size:1.45rem;
   animation:ornSwing 2.6s ease-in-out infinite alternate;
 }
 .d24-orn-right{
   top:50%;
-  right:-6px;
+  right:-4px;
   transform:translateY(-50%) rotate(12deg);
-  font-size:1.35rem;
+  font-size:1.45rem;
   animation:ornSwing 2.6s ease-in-out .6s infinite alternate-reverse;
 }
 @keyframes ornSwing{
@@ -329,8 +334,8 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
 }
 
 .card.d24-card p{
-  margin:8px 0 6px;
-  font-size:1.18rem;
+  margin:14px 0 8px;
+  font-size:1.25rem;
   color:var(--gold2);
 }
 
@@ -375,7 +380,7 @@ h1{margin:6px 0 4px;font-weight:400;font-size:2rem;color:var(--gold2);letter-spa
 .card{position:relative;z-index:23;max-width:500px;margin:0 auto;text-align:center;transition:transform .22s ease,opacity .22s ease}
 .card.dragging{transition:none}
 .card .n{font-size:2.4rem;color:var(--gold2);line-height:1}
-.card img,.card video{max-width:100%;max-height:47vh;border-radius:14px;border:2px solid var(--gold);margin:6px auto 8px;display:block}
+.card > img,.card > video{max-width:100%;max-height:47vh;border-radius:14px;border:2px solid var(--gold);margin:6px auto 8px;display:block}
 .card p{font-size:1.1rem;line-height:1.42;white-space:pre-wrap;margin:6px 0}
 .stamp-row{display:flex;justify-content:flex-end;margin-top:4px}
 .stamp{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid rgba(240,217,148,.65);font-size:.75rem;color:var(--gold2);background:linear-gradient(145deg,rgba(217,180,95,.22),rgba(12,33,24,.78));box-shadow:0 2px 12px rgba(0,0,0,.35),inset 0 0 10px rgba(240,217,148,.14);letter-spacing:.03em;transform:rotate(-2deg)}
@@ -458,10 +463,10 @@ var YEAR=2026,MONTH=11,DAY1="Hej kotku mądralo zrobiłem taki kalendarz dla cie
 var PIN="01234",MAXVID=45*1024*1024,STORE_KEY="kalendarz_czesi_v1",OPENED_KEY="kalendarz_czesi_opened_days_v1",SHUFFLE_KEY="kalendarz_czesi_grid_order_v1";
 var MONTHS_GEN=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
 var DAY24_CORNERS=[
-  "att.SxfRhHk7d26qbn7Lc31yqb8kUNcrmypZlVnmL0Y2J7I.jpeg",
-  "att.merGtt9r3AHJnB4ccmFZY12oZ5EAJHm6B9Og-EJHeVM.jpeg",
-  "att.ArrPsv7FUhIV9EUSZg1M8GjXpL7OsaYfOn8-dMT4SaQ.jpeg",
-  "att.0KrRggHET0_iTtu-n7UjvVWth9R92W23cu88O-IByf0.jpeg"
+  {primary:"att.SxfRhHk7d26qbn7Lc31yqb8kUNcrmypZlVnmL0Y2J7I.jpeg",alt:"att.SxfRhHk7d26qbn7Lc31yqb8kUNcrmypZIVnmL0Y2J7I.jpeg"},
+  {primary:"att.merGtt9r3AHJnB4ccmFZY12oZ5EAJHm6B9Og-EJHeVM.jpeg",alt:""},
+  {primary:"att.ArrPsv7FUhlV9EUSZg1M8GjXpL70saYfOn8-dMT4SaQ.jpeg",alt:"att.ArrPsv7FUhIV9EUSZg1M8GjXpL7OsaYfOn8-dMT4SaQ.jpeg"},
+  {primary:"att.0KrRggHET0_iTtu-n7UjvVWth9R92W23cu88O-IByf0.jpeg",alt:"att.0KrRggHET0_iTtu-n7UjvVWth9R92W23cu880-IByf0.jpeg"}
 ];
 var DEFAULTS={
   1:{text:"Hej kotku mądralo zrobiłem taki kalendarz adwentowy dla ciebie :ppp",url:"IMG_2449.jpeg",type:"image"},
@@ -786,7 +791,7 @@ function playDay24Scene(){
   intro.innerHTML=
     '<div class="d24-star-wrap">'+
       '<div class="d24-star">✦</div>'+
-      '<div class="d24-banner">Wigilia dla Czesi</div>'+
+      '<div class="d24-banner">Wesołych świąt Czesi!!!</div>'+
     '</div>';
 
   document.body.appendChild(intro);
@@ -798,7 +803,7 @@ function openCornerZoom(url){
   var modal=$("d24ZoomModal");
   var img=$("d24ZoomImg");
   if(!modal||!img||!url)return;
-  img.src=encodeMediaSrc(url);
+  img.src=url;
   modal.classList.add("open");
   haptic(12);
 }
@@ -999,21 +1004,31 @@ function buildDay24Collage(mainUrl){
   }
 
   var cornerClasses=["d24-c-tl","d24-c-tr","d24-c-bl","d24-c-br"];
-  for(var i=0;i<4;i++){(function(cornerUrl,cls){
+  for(var i=0;i<4;i++){(function(cornerObj,cls){
     var cBtn=document.createElement("button");
     cBtn.type="button";
     cBtn.className="d24-corner "+cls;
     cBtn.setAttribute("aria-label","Powiększ zdjęcie");
-    var cSrc=encodeMediaSrc(cornerUrl);
-    if(cSrc){
+    var primarySrc=encodeMediaSrc(cornerObj.primary);
+    var altSrc=cornerObj.alt?encodeMediaSrc(cornerObj.alt):"";
+    var loadedSrc=primarySrc;
+    if(primarySrc){
       var cImg=document.createElement("img");
-      cImg.src=cSrc;
+      cImg.src=primarySrc;
       cImg.alt="";
+      if(altSrc){
+        cImg.onerror=function(){
+          if(loadedSrc!==altSrc){
+            loadedSrc=altSrc;
+            cImg.src=altSrc;
+          }
+        };
+      }
       cBtn.appendChild(cImg);
     }
     cBtn.onclick=function(ev){
       ev.stopPropagation();
-      openCornerZoom(cornerUrl);
+      openCornerZoom(loadedSrc);
     };
     wrap.appendChild(cBtn);
   })(DAY24_CORNERS[i],cornerClasses[i]);}
