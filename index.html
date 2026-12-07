@@ -200,19 +200,26 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
 
-/* Układ kolażu 24 grudnia: większy, 1 główne na środku + 4 w pełnych ramkach w rogach */
+/* Układ kolażu 24 grudnia: pełny rozmiar na stronę + 4 narożne kafelki w ramkach */
+.view.d24-view{
+  padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(12px + env(safe-area-inset-bottom,0px));
+}
+.card.d24-card{
+  max-width:100%;
+  width:100%;
+}
 .d24-collage-wrap{
   position:relative;
   width:100%;
-  max-width:460px;
-  margin:22px auto 12px;
-  padding:20px 18px;
+  max-width:480px;
+  margin:10px auto 8px;
+  padding:14px 12px;
 }
 .d24-main-box{
   position:relative;
-  width:84%;
+  width:90%;
   aspect-ratio:3/4;
-  max-height:50vh;
+  max-height:62vh;
   margin:0 auto;
   border-radius:18px;
   border:2px solid var(--gold);
@@ -233,8 +240,8 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
 }
 .d24-corner{
   position:absolute;
-  width:88px;
-  height:88px;
+  width:92px;
+  height:92px;
   padding:0;
   border-radius:15px;
   border:2px solid var(--gold2);
@@ -243,6 +250,9 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   overflow:hidden;
   cursor:pointer;
   z-index:4;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   transition:transform .16s ease,box-shadow .16s ease;
 }
 .d24-corner:hover{box-shadow:0 12px 26px rgba(0,0,0,.7),0 0 18px rgba(240,217,148,.55)}
@@ -258,10 +268,10 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   border-radius:0;
   display:block;
 }
-.d24-c-tl{top:2px;left:2px;transform:rotate(-5deg)}
-.d24-c-tr{top:2px;right:2px;transform:rotate(5deg)}
-.d24-c-bl{bottom:2px;left:2px;transform:rotate(4deg)}
-.d24-c-br{bottom:2px;right:2px;transform:rotate(-4deg)}
+.d24-c-tl{top:0;left:0;transform:rotate(-5deg)}
+.d24-c-tr{top:0;right:0;transform:rotate(5deg)}
+.d24-c-bl{bottom:0;left:0;transform:rotate(4deg)}
+.d24-c-br{bottom:0;right:0;transform:rotate(-4deg)}
 .d24-c-tl:hover{transform:rotate(-2deg) scale(1.06)}
 .d24-c-tr:hover{transform:rotate(2deg) scale(1.06)}
 .d24-c-bl:hover{transform:rotate(1deg) scale(1.06)}
@@ -275,35 +285,35 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
   filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));
 }
 .d24-orn-top{
-  top:-16px;
+  top:-12px;
   left:50%;
   transform:translateX(-50%);
-  font-size:1.55rem;
+  font-size:1.5rem;
   display:flex;
   align-items:center;
   gap:6px;
 }
 .d24-orn-bottom{
-  bottom:-15px;
+  bottom:-12px;
   left:50%;
   transform:translateX(-50%);
-  font-size:1.5rem;
+  font-size:1.45rem;
   display:flex;
   align-items:center;
   gap:8px;
 }
 .d24-orn-left{
   top:50%;
-  left:-4px;
+  left:-2px;
   transform:translateY(-50%) rotate(-12deg);
-  font-size:1.45rem;
+  font-size:1.4rem;
   animation:ornSwing 2.6s ease-in-out infinite alternate;
 }
 .d24-orn-right{
   top:50%;
-  right:-4px;
+  right:-2px;
   transform:translateY(-50%) rotate(12deg);
-  font-size:1.45rem;
+  font-size:1.4rem;
   animation:ornSwing 2.6s ease-in-out .6s infinite alternate-reverse;
 }
 @keyframes ornSwing{
@@ -325,8 +335,8 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
 }
 .d24-zoom-modal.open{display:flex}
 .d24-zoom-modal img{
-  max-width:92vw;
-  max-height:84vh;
+  max-width:94vw;
+  max-height:86vh;
   border-radius:16px;
   border:2px solid var(--gold2);
   box-shadow:0 18px 42px rgba(0,0,0,.75);
@@ -334,7 +344,7 @@ body{margin:0;background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%
 }
 
 .card.d24-card p{
-  margin:14px 0 8px;
+  margin:10px 0 6px;
   font-size:1.25rem;
   color:var(--gold2);
 }
@@ -463,10 +473,23 @@ var YEAR=2026,MONTH=11,DAY1="Hej kotku mądralo zrobiłem taki kalendarz dla cie
 var PIN="01234",MAXVID=45*1024*1024,STORE_KEY="kalendarz_czesi_v1",OPENED_KEY="kalendarz_czesi_opened_days_v1",SHUFFLE_KEY="kalendarz_czesi_grid_order_v1";
 var MONTHS_GEN=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
 var DAY24_CORNERS=[
-  {primary:"att.SxfRhHk7d26qbn7Lc31yqb8kUNcrmypZlVnmL0Y2J7I.jpeg",alt:"att.SxfRhHk7d26qbn7Lc31yqb8kUNcrmypZIVnmL0Y2J7I.jpeg"},
-  {primary:"att.merGtt9r3AHJnB4ccmFZY12oZ5EAJHm6B9Og-EJHeVM.jpeg",alt:""},
-  {primary:"att.ArrPsv7FUhlV9EUSZg1M8GjXpL70saYfOn8-dMT4SaQ.jpeg",alt:"att.ArrPsv7FUhIV9EUSZg1M8GjXpL7OsaYfOn8-dMT4SaQ.jpeg"},
-  {primary:"att.0KrRggHET0_iTtu-n7UjvVWth9R92W23cu88O-IByf0.jpeg",alt:"att.0KrRggHET0_iTtu-n7UjvVWth9R92W23cu880-IByf0.jpeg"}
+  [
+    "att.SxfRhHk7d26qbn7Lc31yqb8kUNcrmypZlVnmL0Y2J7I.jpeg",
+    "att.SxfRhHk7d26qbn7Lc31yqb8kUNcrmypZIVnmL0Y2J7I.jpeg"
+  ],
+  [
+    "att.merGtt9r3AHJnB4ccmFZY12oZ5EAJHm6B9Og-EJHeVM.jpeg"
+  ],
+  [
+    "att.ArrPsv7FUhlV9EUSZg1M8GjXpL7OsaYfOn8-dMT4SaQ.jpeg",
+    "att.ArrPsv7FUhIV9EUSZg1M8GjXpL7OsaYfOn8-dMT4SaQ.jpeg",
+    "att.ArrPsv7FUHIV9EUSZg1M8GjXpL7OsaYfOn8-dMT4SaQ.jpeg",
+    "att.ArrPsv7FUhlV9EUSZg1M8GjXpL70saYfOn8-dMT4SaQ.jpeg"
+  ],
+  [
+    "att.0KrRggHET0_iTtu-n7UjvVWth9R92W23cu88O-IByf0.jpeg",
+    "att.0KrRggHET0_iTtu-n7UjvVWth9R92W23cu880-IByf0.jpeg"
+  ]
 ];
 var DEFAULTS={
   1:{text:"Hej kotku mądralo zrobiłem taki kalendarz adwentowy dla ciebie :ppp",url:"IMG_2449.jpeg",type:"image"},
@@ -492,7 +515,7 @@ var DEFAULTS={
   21:{text:"Wielkie odliczanie dobrze że już jesteśmy w tym samym kraju",url:"IMG_2429.jpeg",type:"image"},
   22:{text:"Hahahah <33",url:"att.93hR9hl34nUzA6JYDQrt7Xv6GcLPdkKa2oQw-K1qFRk.mp4",type:"video"},
   23:{text:"Słuchałem sobie jazzu i myślałem o tobie",url:"IMG_2427.jpeg",type:"image"},
-  24:{text:"Wesołych świąt Czesi :**",url:"IMG_2423.jpeg",type:"image"}
+  24:{text:"Wesołych Świąt kocham cię <33",url:"IMG_2423.jpeg",type:"image"}
 };
 var TEASES={
   24:"Nie podglądamy przed Wigilią :pp"
@@ -771,12 +794,16 @@ function clearDay24Scene(){
   var existing=document.getElementById("day24IntroScene");
   if(existing&&existing.parentNode)existing.parentNode.removeChild(existing);
   var c=$("card");
+  var v=$("view");
   if(c)c.classList.remove("d24-reveal","d24-card");
+  if(v)v.classList.remove("d24-view");
 }
 
 function playDay24Scene(){
   clearDay24Scene();
   var c=$("card");
+  var v=$("view");
+  if(v)v.classList.add("d24-view");
   if(c){
     c.classList.add("d24-card");
     c.classList.remove("d24-reveal");
@@ -1004,31 +1031,40 @@ function buildDay24Collage(mainUrl){
   }
 
   var cornerClasses=["d24-c-tl","d24-c-tr","d24-c-bl","d24-c-br"];
-  for(var i=0;i<4;i++){(function(cornerObj,cls){
+  for(var i=0;i<4;i++){(function(candidates,cls){
     var cBtn=document.createElement("button");
     cBtn.type="button";
     cBtn.className="d24-corner "+cls;
     cBtn.setAttribute("aria-label","Powiększ zdjęcie");
-    var primarySrc=encodeMediaSrc(cornerObj.primary);
-    var altSrc=cornerObj.alt?encodeMediaSrc(cornerObj.alt):"";
-    var loadedSrc=primarySrc;
-    if(primarySrc){
-      var cImg=document.createElement("img");
-      cImg.src=primarySrc;
-      cImg.alt="";
-      if(altSrc){
-        cImg.onerror=function(){
-          if(loadedSrc!==altSrc){
-            loadedSrc=altSrc;
-            cImg.src=altSrc;
-          }
-        };
+
+    var attemptIdx=0;
+    var activeSrc="";
+    var cImg=document.createElement("img");
+    cImg.alt="";
+
+    function tryNextCandidate(){
+      while(attemptIdx<candidates.length){
+        var encoded=encodeMediaSrc(candidates[attemptIdx++]);
+        if(encoded){
+          activeSrc=encoded;
+          cImg.src=encoded;
+          return;
+        }
       }
-      cBtn.appendChild(cImg);
+      activeSrc="";
+      if(cImg.parentNode)cImg.parentNode.removeChild(cImg);
+      cBtn.textContent="✦";
+      cBtn.style.color="var(--gold2)";
+      cBtn.style.fontSize="1.3rem";
     }
+
+    cImg.onerror=tryNextCandidate;
+    cBtn.appendChild(cImg);
+    tryNextCandidate();
+
     cBtn.onclick=function(ev){
       ev.stopPropagation();
-      openCornerZoom(loadedSrc);
+      if(activeSrc)openCornerZoom(activeSrc);
     };
     wrap.appendChild(cBtn);
   })(DAY24_CORNERS[i],cornerClasses[i]);}
@@ -1142,7 +1178,7 @@ function openDay(n,bypassLock){
    var collage=buildDay24Collage(d.url);
    c.appendChild(collage);
    var p24=document.createElement("p");
-   p24.textContent=d.text||"Wesołych świąt Czesi :**";
+   p24.textContent="Wesołych Świąt kocham cię <33";
    c.appendChild(p24);
   }else{
    var m=mediaEl(d.url,d.type);if(m)c.appendChild(m);
